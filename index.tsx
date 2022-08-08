@@ -1,6 +1,4 @@
-// import kix from "kix";
-import kix from "kix"
-// import { HomePage } from "./pages/home";
+import kix, { Component } from "kix";
 import { Footer } from "./widgets/footer";
 import { Header } from "./widgets/header";
 import "./style.scss";
@@ -8,6 +6,7 @@ import { ObjectKeys } from "./utils/ObjectKeys";
 import { currentVersionState } from "./widgets/versions";
 import { stringToRoutePath } from "./utils/stringToRoutePath";
 import { HomePage } from "./widgets/versions/v1/pages/home";
+
 
 
 var HTML = <>
@@ -26,5 +25,6 @@ var HTML = <>
     </div>
     <Footer />
 </>
+ 
 
 kix(document.body, HTML); 

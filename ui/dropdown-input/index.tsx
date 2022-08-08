@@ -1,14 +1,5 @@
-import { ValueOf } from "../../generics"
 import "./style.scss"
-
-// type JSXElementConstructor<P> = ((props: P) => any) | (typeof Component<P>);
-
-// export type ComponentProps<T extends keyof JSX.IntrinsicElements | JSXElementConstructor<any>> =
-//   T extends JSXElementConstructor<infer P>
-//   ? P
-//   : T extends keyof JSX.IntrinsicElements
-//   ? JSX.IntrinsicElements[T]
-//   : {}; 
+import ArrowSVG from "../../icons/Arrow.svg"
 
 interface Option<V> {
     label: any,
@@ -19,30 +10,32 @@ export const DropDownSmallInput = <V extends unknown>(props: {
     options: Option<V>[]
     onChange: (value: Option<V>) => void
 }) => {
-    console.log("🚀 --> file: index.tsx --> line 22 --> value", props);
     let dropMenuIsActive = false
 
     const getValue = (currentValue: V) => {
         return props.options.find(({ value }) => value === currentValue)?.label;
     }
-    return <div class="dropdown-small-input flex items-center content-center"
-        tabindex="0"
-        onBlur={() => {
-            dropMenuIsActive = false;
-        }}>
-        <div
-            class="value"
-            onClick={() => {
-                dropMenuIsActive = !dropMenuIsActive;
-            }}>{getValue(props.value)}</div>
+    const toggleDrop = () => {
+        dropMenuIsActive = !dropMenuIsActive;
+    }
+    const closeDropMenu = () => {
+        dropMenuIsActive = false
+    }
+    return <div class="dropdown-small-input flex items-center content-center" tabindex="0" onBlur={closeDropMenu}>
+
+        <div class="value" onClick={toggleDrop}>{getValue(props.value)}</div>
         {dropMenuIsActive &&
             <div class="list flex direction-column content-center">
                 {props.options.map((option) => {
                     return <dov onClick={() => {
                         props.onChange(option);
-                        dropMenuIsActive = false;
+                        closeDropMenu()
                     }}>{option.label}</dov>
                 })}
             </div>}
+
+        <div class="flex items-center" onClick={toggleDrop}>
+            {ArrowSVG}
+        </div>
     </div >
 }

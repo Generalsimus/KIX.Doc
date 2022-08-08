@@ -1,17 +1,39 @@
 .search-bar {
-    svg>* {
-        stroke: #000;
+  input {
+    border: none;
+    background-color: transparent;
+
+    &:focus {
+      outline: none;
     }
 
-    input {
-        border: none;
-        background-color: transparent;
-
-        &:focus {
-            outline: none;
-        }
-
-        // width: 300px;
-        padding: 0 10px;
+    // width: 300px;
+    padding: 0 10px;
+  }
+  .search-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 5;
+    background-color: #fff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    padding: 5px 0px;
+  }
+  .search-empty {
+    background-color: #d9d9d9;
+    padding: 5px 15px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+    overflow: hidden;
+    font-weight: 500;
+    color: #4c4c4c;
+  }
+  &.active {
+    .search-content {
+      display: flex;
     }
+  }
 }

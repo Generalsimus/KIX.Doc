@@ -1,12 +1,10 @@
 
 import { Burger } from "../../ui/burger"
-import { LightSwitch } from "../../ui/light-switch"
 import { ObjectKeys } from "../../utils/ObjectKeys"
 import { stringToRoutePath } from "../../utils/stringToRoutePath"
 import { LanguageSwitch } from "../language-switch"
 import { SearchBar } from "../search-bar"
 import { currentVersionState, VersionComponent } from "../versions"
-// import { Versions } from "../versions"
 import "./style.scss"
 
 export function Header() {
@@ -27,7 +25,6 @@ export function Header() {
             }
             if (scrollY > offsetHeight) {
                 setNextElementMargin();
-
                 node.setAttribute("style", `
                 position: fixed;
                 width: 100%;
@@ -46,7 +43,7 @@ export function Header() {
             </svg>
         </route-link>
         <div class="search h100">
-            <SearchBar />
+            <SearchBar searchDocs={currentVersionState.pagesData.doc} />
         </div>
         <div class="mini-inputs flex">
             <div class="lang">

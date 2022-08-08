@@ -30,4 +30,4 @@ export const aboutPageData: ObjectMultiItemsTypes = [
         type: ObjectTypes.description,
         text: [`Text_48`],
     },
-]
+] 

@@ -40,18 +40,20 @@
     }
   }
 
-  a:not(.header-github-logo) {
-    display: flex;
-    align-items: center;
-    padding: 0 30px;
-    color: #2c3e50;
-    font-weight: 500;
-    line-height: 0;
-    height: 100%;
-    white-space: nowrap;
+  .menu-items {
+    a:not(.header-github-logo) {
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      color: #2c3e50;
+      font-weight: 500;
+      line-height: 0;
+      height: 100%;
+      white-space: nowrap;
 
-    &:not(.logo):hover {
-      background-color: #3f3f3f17;
+      &:not(.logo):hover {
+        background-color: #3f3f3f17;
+      }
     }
   }
   @media only screen and (max-width: 750px) {
@@ -78,8 +80,10 @@
   }
 
   @media only screen and (max-width: 1250px) {
-    a {
-      padding: 0 20px;
+    .menu-items {
+      a {
+        padding: 0 20px;
+      }
     }
   }
 
