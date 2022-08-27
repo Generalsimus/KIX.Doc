@@ -5,12 +5,29 @@ import { StringObjectToString } from "./StringObjectToString";
 export const getDocComponentItems = (
     component: ObjectMultiItemsTypes,
     parentRouteNames: string[] = [],
-    returnValue: SearchElementType[] = []
+    returnValue: SearchElementType[] = [],
+    pageIndex: number
 ) => {
+    const pusher = (
+        addLIst: SearchElementType[],
+        element: Omit<SearchElementType, "pageIndex" | "splitContentToString" | "joinedParentRouteNames" | "contentToString">
+    ) => {
+        const { content, parentRouteNames } = element
+        const contentToString = StringObjectToString(content);
+
+        addLIst.push({
+            ...element,
+            joinedParentRouteNames: parentRouteNames.join(" "),
+            contentToString: contentToString,
+            splitContentToString: contentToString.split("\n"),
+            pageIndex
+        })
+    }
     for (const element of component) {
         if (element instanceof Array) {
-            getDocComponentItems(element, parentRouteNames, returnValue)
+            getDocComponentItems(element, parentRouteNames, returnValue, pageIndex);
         } else {
+
             switch (element.type) {
                 case ObjectTypes.title:
                     pusher(returnValue, {
@@ -62,18 +79,3 @@ export const getDocComponentItems = (
     return returnValue
 }
 
-
-const pusher = (
-    addLIst: SearchElementType[],
-    element: Omit<SearchElementType, "splitContentToString" | "joinedParentRouteNames" | "contentToString">
-) => {
-    const { content, parentRouteNames } = element
-    const contentToString = StringObjectToString(content);
-
-    addLIst.push({
-        ...element,
-        joinedParentRouteNames: parentRouteNames.join(" "),
-        contentToString: contentToString,
-        splitContentToString: contentToString.split("\n"),
-    })
-} 

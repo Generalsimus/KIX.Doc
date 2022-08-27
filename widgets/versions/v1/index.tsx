@@ -9,7 +9,6 @@ import { SponsorPage } from "./pages/sponsor";
 
 
 
-
 export const v1 = {
   v: 1,
   pages: {

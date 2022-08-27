@@ -2,6 +2,7 @@
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx"
 import { componentsDocs } from "./components"
 import { eventsDocs } from "./events"
+import { introductionDocs } from "./introduction"
 import { parametersDocs } from "./Parameters"
 import { propsDocs } from "./props"
 import { quickStartDocs } from "./quick-start"
@@ -26,12 +27,7 @@ export const docPageData: DocPageSideBarRouts = {
             component: quickStartDocs
         },
         "Introduction": {
-            component: [
-                {
-                    type: ObjectTypes.description,
-                    text: [`აქ დაწერე რა არის როგორ მშობს რა შხესძლებლობებს ფლობს რამე რუმეები და დოკის ლინკები დაურთე თან`]
-                }
-            ]
+            component: introductionDocs
 
         }
     },

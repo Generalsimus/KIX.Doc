@@ -58,4 +58,5 @@ class VersionController extends Component {
 }
 const controller = new VersionController();
 export const { currentVersionState } = controller;
+
 export const VersionComponent = () => controller.render() 

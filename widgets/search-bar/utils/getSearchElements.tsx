@@ -13,6 +13,7 @@ export interface SearchElementType {
     parentRouteNames: string[],
     joinedParentRouteNames: string,
     contentToString: string;
+    pageIndex: number;
     splitContentToString: string[];
     content: string | StringType;
 }
@@ -20,7 +21,8 @@ export interface SearchElementType {
 export const getSearchElements = (
     documentation: DocPageSideBarRouts,
     parentRouteNames: string[] = [],
-    returnValue: SearchElementType[] = []
+    returnValue: SearchElementType[] = [],
+    pageIndex = 0
 ) => {
     for (const routeName in documentation) {
         const docItem = documentation[routeName];
@@ -28,15 +30,16 @@ export const getSearchElements = (
 
         if ("component" in docItem) {
             const { component } = docItem
-            getDocComponentItems(component, [routeName, ...parentRouteNames], returnValue)
+            getDocComponentItems(component, [...parentRouteNames, routeName], returnValue, pageIndex);
         } else {
             getSearchElements(
                 docItem,
-                [routeName, ...parentRouteNames],
-                returnValue
+                [...parentRouteNames, routeName],
+                returnValue,
+                pageIndex
             )
         }
-
+        pageIndex++;
     }
     return returnValue
 }
