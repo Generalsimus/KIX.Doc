@@ -5,12 +5,12 @@
     "allowJs": true,
     "module": "commonjs",
     "outDir": "./dist",
-    "moduleResolution": "node",
+    "moduleResolution": "Node",
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "skipLibCheck": true,
-    "sourceMap": true,
+    "sourceMap": true
   }
 }

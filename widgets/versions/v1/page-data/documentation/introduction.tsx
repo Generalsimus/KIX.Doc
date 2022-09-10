@@ -55,6 +55,12 @@ const emitCode3 = () => {
 
 export const introductionDocs: ObjectMultiItemsTypes = [
     {
+        type: ObjectTypes.title,
+        text: ["შესავალი"],
+    },
+    [],
+    [],
+    {
         type: ObjectTypes.description,
         text: [
             `KIX გთავაზობთ სტატიკურ რენდერირებად კომპონენტებს, დინამიურად ცვლად JSX
@@ -64,7 +70,8 @@ export const introductionDocs: ObjectMultiItemsTypes = [
             [], [],
             ` ეს ყველაფერი ხდება მაქსიმალურად მინიმალიზირებული 
               კოდით რაც უზრუნველყოფს კომპონენტების 
-              სწრაფ ჩატვირთვას`, [], [],
+              სწრაფ ჩატვირთვას`,
+            [], [],
             `აპლიკაცია აქვს სრული typescript ის და javascript ის მხარდაჭერა`
         ],
     },

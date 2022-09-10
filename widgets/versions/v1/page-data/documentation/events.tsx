@@ -1,40 +1,65 @@
-import kix from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
+// import kix from "kix";
 
+// let value = "value"
 
+// const HTML = <>
+//     <h3>{value}</h3>
+//     <input type="text" value={value} onInput={(event, element) => {
+//         value = element.value
+//     }} />
+// </>
+
+// kix(document.body, HTML);
 const emitCode1 = () => {
-    const routes = {
-        "/": "PADE 1",
-        "/page/2": "PADE 2",
-        "/page/3": "PADE 3"
-    }
-    let counter = 1
-    let currentHref: JSX.Element | undefined = <h1>Count {counter}</h1>
-    const paths = Object.keys(routes)
-    const HTML = <>
-        {(paths as any).map((href: keyof typeof routes) => {
-            return <a href={href} onClick={(e) => {
-                e.preventDefault();
-                counter++
-                currentHref = <h1>Count {counter}</h1>
-            }}>{routes[href]}</a>
-        })}
-        {currentHref}
+    return (
+        <div
+            onClick={(event, element) => {
+                alert(event.type + ":" + element.tagName);
+            }}
+        >
+            Click Element
+        </div>
+    );
+};
+const emitCode2 = () => {
+    let value = "value"
+    return <>
+        <h3>{value}</h3>
+        <input type="text" value={value} onInput={(event, element) => {
+            value = element.value
+        }} />
     </>
-    return HTML
-}
+
+};
 export const eventsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: ["Text_23"]
-    }, [], {
+        text: ["HTML ევენთები KIX ში"],
+    },
+    [],
+    [],
+    {
         type: ObjectTypes.description,
-        text: [`Text_24`]
-    }, {
+        text: [`აპლიკაციაში ჩვეულებრივ ევენთთის არგუმენტთან ერთად შემოდის HTML ელემენტიც რომელზეც განხორიელდა ევენთი`],
+    },
+    {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",
-        code: "import kix from \"kix\"\r\n\r\nfunction Routing() {\r\n    let routeCount = 1;\r\n    window.addEventListener(\"popstate\", () => {\r\n        routeCount++\r\n    });\r\n    return <>\r\n        <route-link href=\"\/\">PADE 1<\/route-link>\r\n        <route-link href=\"\/page\/2\">PADE 2<\/route-link>\r\n        <route-link href=\"\/page\/3\">PADE 3<\/route-link>\r\n\r\n        <route-switch path=\"\/\" unique={true} component={<h1>Count {routeCount}<\/h1>} \/>\r\n        <route-switch path=\"\/page\/2\" component={<h1>Count {routeCount}<\/h1>} \/>\r\n        <route-switch path=\"\/page\/3\" component={<h1>Count {routeCount}<\/h1>} \/>\r\n    <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
-        emitCode: emitCode1
+        code: 'import kix from \"kix\";\r\n\r\nconst HTML = <div onClick={(event, element) => {\r\n    alert(event.type + \":\" + element.tagName);\r\n}}>\r\n    Click Element\r\n<\/div>\r\n\r\nkix(document.body, HTML);',
+        emitCode: emitCode1,
     },
-] 
+    [],
+    [],
+    {
+        type: ObjectTypes.description,
+        text: [`აპლიკაცია გთავაზობთ მაქსიმალურად მარტივ სტრუქტურას ევენთების საკონტროლებლად`],
+    },
+    {
+        type: ObjectTypes.codeView,
+        fileName: "1.tsx",
+        code: 'import kix from \"kix\";\r\n\r\nlet value = \"value\"\r\n\r\nconst HTML = <>\r\n    <h3>{value}<\/h3>\r\n    <input type=\"text\" value={value} onInput={(event, element) => {\r\n        value = element.value\r\n    }} \/>\r\n<\/>\r\n\r\nkix(document.body, HTML);',
+        emitCode: emitCode2,
+    },
+];

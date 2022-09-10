@@ -30,8 +30,8 @@ export const SearchBar: JSX.EL<{ searchDocs: DocPageSideBarRouts }> = (props) =>
         searchIsActive = false;
     }
     let searchTimeout: number | null = null;
-    function onChangeSearch(this: HTMLInputElement) {
-        const value = this.value.trim();
+    const onChangeSearch = (e: Event, inputElement: HTMLInputElement) => {
+        const value = inputElement.value.trim();
         searchQuery = value
         if (typeof searchTimeout === "number") {
             clearTimeout(searchTimeout)

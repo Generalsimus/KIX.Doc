@@ -1,7 +1,9 @@
 // import { DocPageSideBarRouts } from "../../.."
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx"
 import { componentsDocs } from "./components"
-import { eventsDocs } from "./events"
+import { createAttributeDocs } from "./createAttribute"
+import { createElementDocs } from "./createElement"
+import { routeEventsDocs } from "./routeEvents"
 import { introductionDocs } from "./introduction"
 import { parametersDocs } from "./Parameters"
 import { propsDocs } from "./props"
@@ -9,6 +11,7 @@ import { quickStartDocs } from "./quick-start"
 import { routeToolsDocs } from "./routeTools"
 import { routingDocs } from "./routing"
 import { useListenerDocs } from "./useListener"
+import { eventsDocs } from "./events"
 
 
 
@@ -37,6 +40,9 @@ export const docPageData: DocPageSideBarRouts = {
         },
         "Props": {
             component: propsDocs,
+        },
+        "Events": {
+            component: eventsDocs,
         }
     },
     "Routing and Navigation": {
@@ -46,8 +52,8 @@ export const docPageData: DocPageSideBarRouts = {
         "Parameters": {
             component: parametersDocs,
         },
-        "Events": {
-            component: eventsDocs,
+        "Route Events": {
+            component: routeEventsDocs,
         },
         "Tools": {
             component: routeToolsDocs,
@@ -56,7 +62,22 @@ export const docPageData: DocPageSideBarRouts = {
     "API Reference": {
         "useListener()": {
             component: useListenerDocs
+        },
+        "createElement()": {
+            component: createElementDocs
+        },
+        "createAttribute()": {
+            component: createAttributeDocs
         }
     }
 
 }
+// createAttribute("size", (node, attributeName, value, setAttribute) => {
+//     console.log({
+//         node, attributeName, value, setAttribute
+//     })
+//     return value
+// }, true);
+
+// let inc = 0
+// createElement
