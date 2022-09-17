@@ -1,5 +1,5 @@
 import "./style.scss"
-import ArrowSVG from "../../icons/Arrow.svg"
+import ArrowSVG from "../../icons/Arrow.svg.jsx"
 
 interface Option<V> {
     label: any,

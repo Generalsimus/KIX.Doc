@@ -15,7 +15,7 @@ export type RoutePageComponent = JSX.EL<{
 
 
 class VersionController extends Component {
-    versions = {
+    versions:Record<number, typeof v1> = {
         [v1.v]: v1,
         [2]: {
             ...v1,

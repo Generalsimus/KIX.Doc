@@ -1,7 +1,12 @@
 import { DropDownSmallInput } from "../../ui/dropdown-input";
 import ka from "../../lang/ka.json"
 import en from "../../lang/en.json"
+console.log("🚀 --> file: index.tsx --> line 4 --> en", en);
 import { ObjectKeys } from "../../utils/ObjectKeys";
+const languageOptions = {
+    "EN": en,
+    "KA": ka
+}
 
 const getAndUpdateLang = (): languageStateType => {
     let localStorageValue = (localStorage.getItem("lang") || "EN") as languageStateType["currentLanguage"];
@@ -13,16 +18,13 @@ const getAndUpdateLang = (): languageStateType => {
         languageState[key] = undefined
     }
 
-
+// return {...currentLanguageState,...languageOptions[localStorageValue]}
     return Object.assign(currentLanguageState, {
         currentLanguage: localStorageValue,
         ...languageOptions[localStorageValue]
     });
 }
-const languageOptions = {
-    "EN": en,
-    "KA": ka
-}
+
 interface languageStateType {
     currentLanguage: keyof typeof languageOptions
     [key: string]: string | undefined

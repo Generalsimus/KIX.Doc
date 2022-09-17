@@ -49,7 +49,7 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
                 files: [
                     {
                         fileName: '1.tsx',
-                        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  function onRouteChange(event) {\r\n    event.preventDefault();\r\n    history.pushState(undefined, \"\", this.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent('popstate'));\r\n  }\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={onRouteChange}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={onRouteChange}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={onRouteChange}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+                        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n  const routePush = (event, element) => {\r\n    event.preventDefault();\r\n    history.pushState(undefined, \"\", element.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent(\"popstate\"));\r\n  };\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={routePush}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={routePush}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={routePush}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
                         emitCode: emitCode1
 
                     }
@@ -60,7 +60,7 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
                 files: [
                     {
                         fileName: '2.tsx',
-                        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  function onRouteChange(this: HTMLElement, event: MouseEvent) {\r\n    event.preventDefault();\r\n    history.pushState(undefined, \"\", this.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent('popstate'));\r\n  }\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={onRouteChange}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={onRouteChange}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={onRouteChange}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+                        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n  const routePush = (event: MouseEvent, element: HTMLElement) => {\r\n    event.preventDefault();\r\n    history.pushState(undefined, \"\", element.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent(\"popstate\"));\r\n  };\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={routePush}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={routePush}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={routePush}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
                         emitCode: emitCode1
                     }
                 ]
@@ -85,7 +85,7 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
                 files: [
                     {
                         fileName: '1.tsx',
-                        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  function onRouteReplace(event) {\r\n    event.preventDefault();\r\n    history.replaceState(undefined, \"\", this.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent('popstate'));\r\n  }\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={onRouteReplace}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={onRouteReplace}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={onRouteReplace}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+                        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n  const routeReplace = (event, element) => {\r\n    event.preventDefault();\r\n    history.replaceState(undefined, \"\", element.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent(\"popstate\"));\r\n  };\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={routeReplace}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={routeReplace}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={routeReplace}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
                         emitCode: emitCode1
 
                     }
@@ -96,11 +96,12 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
                 files: [
                     {
                         fileName: '2.tsx',
-                        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  function onRouteReplace(this: HTMLElement, event: MouseEvent) {\r\n    event.preventDefault();\r\n    history.pushState(undefined, \"\", this.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent('popstate'));\r\n  }\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={onRouteReplace}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={onRouteReplace}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={onRouteReplace}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+                        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n  const routeReplace = (event: MouseEvent, element: HTMLElement) => {\r\n    event.preventDefault();\r\n    history.replaceState(undefined, \"\", element.getAttribute(\"href\"));\r\n    window.dispatchEvent(new CustomEvent(\"popstate\"));\r\n  };\r\n  return <>\r\n    <a href=\"\/page\/1\" onClick={routeReplace}>PADE 1<\/a>\r\n    <a href=\"\/page\/2\" onClick={routeReplace}>PADE 2<\/a>\r\n    <a href=\"\/page\/3\" onClick={routeReplace}>PADE 3<\/a>\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
                         emitCode: emitCode1
                     }
                 ]
             }
+
         ]
     }, [], [], {
         type: ObjectTypes.description,
@@ -116,7 +117,7 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.codeView,
         fileName: "3.tsx",
-        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  const onRouteBack = () => {\r\n    history.back();\r\n  }\r\n  return <>\r\n    <button onClick={onRouteBack}>Back<\/button>\r\n    <br \/>\r\n    <route-link href=\"\/page\/1\" >PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\" >PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\" >PADE 3<\/route-link>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  const routeBack = () => {\r\n    history.back();\r\n  }\r\n  return <>\r\n    <button onClick={routeBack}>Back History<\/button>\r\n    <br \/>\r\n    <route-link href=\"\/page\/1\" >PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\" >PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\" >PADE 3<\/route-link>\r\n\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
 
     }, [], [], {
         type: ObjectTypes.description,
@@ -132,7 +133,7 @@ export const routeToolsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.codeView,
         fileName: "3.tsx",
-        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  const onRouteForward = () => {\r\n    history.forward();\r\n  }\r\n  return <>\r\n    <button onClick={onRouteForward}>Forward<\/button>\r\n    <br \/>\r\n    <route-link href=\"\/page\/1\" >PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\" >PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\" >PADE 3<\/route-link>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)"
+        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { history } = Router\r\n\r\n  const routeForward = () => {\r\n    history.forward();\r\n  }\r\n  return <>\r\n    <button onClick={routeForward}>Forward History<\/button>\r\n    <br \/>\r\n    <route-link href=\"\/page\/1\" >PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\" >PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\" >PADE 3<\/route-link>\r\n\r\n\r\n    <route-switch path=\"\/page\/1\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);"
 
     },
 ]
