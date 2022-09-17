@@ -55,6 +55,14 @@ export const quickStartDocs: ObjectMultiItemsTypes = [
     },
     {
         type: ObjectTypes.command,
-        command: "kix start"
+        command: "npm start"
+    }, [], [],
+    {
+        type: ObjectTypes.description,
+        text: [`აბპლიკაციის დასრულების შემდეგ `]
+    },
+    {
+        type: ObjectTypes.command,
+        command: "npm start"
     }
 ] 
