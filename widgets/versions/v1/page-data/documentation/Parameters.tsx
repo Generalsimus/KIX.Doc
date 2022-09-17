@@ -20,17 +20,17 @@ const emitCode5 = () => {
     let names = ["Naomi", "Perry", "Daphne"]
     const HTML = <>
         {names.map((name, index) => {
-            return <a href={`/page/${name}/user`} onClick={(e) => {
+            return <><a href={`/page/${name}/user`} onClick={(e) => {
                 e.preventDefault();
                 currentIndex = index
-            }}>PAGE {name}</a>
+            }}>PAGE {name}</a><br /></>
         })}
         {currentIndex !== undefined && <h1>User: {names[currentIndex]}</h1>}
     </>
 
     return HTML
 }
-
+const emitCode6 = emitCode5
 export const parametersDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
@@ -41,12 +41,20 @@ export const parametersDocs: ObjectMultiItemsTypes = [
     }, {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",
-        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { params } = Router\r\n  return <>\r\n    <route-link href=\"\/page\/1\">PADE 1</route-link>\r\n    <route-link href=\"\/page\/2\">PADE 2</route-link>\r\n    <route-link href=\"\/page\/3\">PADE 3</route-link>\r\n\r\n    <route-switch path=\"\/page\/:id\" component={<h1>PAGE {params.id}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { getPathParams } = Router;\r\n  const routePath = \"\/page\/:id\";\r\n  const params = getPathParams(routePath);\r\n\r\n  return <>\r\n    <route-link href=\"\/page\/1\">PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\">PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\">PADE 3<\/route-link>\r\n\r\n    <route-switch path={routePath} component={<h1>PAGE {params.id} <\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
         emitCode: emitCode4
     }, [], [], {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",
-        code: "import kix, { Router } from \"kix\"\r\n\r\nfunction Routing() {\r\n  const { params } = Router\r\n  return <>\r\n    <route-link href=\"\/page\/Naomi\/user\">PAGE Naomi</route-link>\r\n    <route-link href=\"\/page\/Perry\/user\">PAGE Perry</route-link>\r\n    <route-link href=\"\/page\/Daphne\/user\">PAGE Daphne</route-link>\r\n\r\n    <route-switch path=\"\/page\/:name\/user\" component={<h1>User: {params.name}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
+        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n\r\n  const { getPathParams } = Router;\r\n  const routePath = \"\/page\/:name\/user\";\r\n  const params = getPathParams(routePath);\r\n\r\n  return <>\r\n    <route-link href=\"\/page\/Naomi\/user\">PAGE Naomi<\/route-link>\r\n    <route-link href=\"\/page\/Perry\/user\">PAGE Perry<\/route-link>\r\n    <route-link href=\"\/page\/Daphne\/user\">PAGE Daphne<\/route-link>\r\n\r\n    <route-switch path={routePath} component={<h1>User: {params.name}<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
         emitCode: emitCode5
+    }, [], [], {
+        type: ObjectTypes.description,
+        text: [`getGlobalParams() ფუნქცია შესაძლებლობას გაძლევთ აწარმოოთ გლობალური როუტინგის პარამეტრების კონტროლი`]
+    }, {
+        type: ObjectTypes.codeView,
+        fileName: "1.tsx",
+        code: "import kix, { Router } from \"kix\";\r\n\r\nfunction Routing() {\r\n  const { getGlobalParams } = Router;\r\n  const globalParams = getGlobalParams();\r\n\r\n  return <>\r\n    <route-link href=\"\/page\/Naomi\/user\">PAGE Naomi<\/route-link>\r\n    <route-link href=\"\/page\/Perry\/user\">PAGE Perry<\/route-link>\r\n    <route-link href=\"\/page\/Daphne\/user\">PAGE Daphne<\/route-link>\r\n\r\n    <route-switch\r\n      path={\"\/page\/:name\/user\"}\r\n      component={<h1>User: {globalParams.name}<\/h1>}\r\n    \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
+        emitCode: emitCode6
     },
 ] 

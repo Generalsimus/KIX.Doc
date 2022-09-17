@@ -25,36 +25,8 @@ var HTML = <>
     </div>
     <Footer />
 </>
+// let ss = 0
 
+// ss = "ss"
 
 kix(document.body, HTML);
-
-// import kix, { useListener, createAttribute, createElement } from "kix"
-
-// createAttribute("size", (node, attributeName, value, setAttribute) => {
-//     console.log({
-//         node, attributeName, value, setAttribute
-//     })
-//     return value
-// }, true);
-
-// let inc = 0
-// createElement("node", (objectNode, tagName, kix, createElement, setAttribute, createObjectElement) => {
-//     console.log("🚀 --> file: APP.tsx --> line 6 --> createElement --> objectNode", objectNode);
-//     // console.log("🚀 --> file: APP.tsx --> line 6 --> createElement --> args", {
-//     //   objectNode, tagName, kix, createElement, setAttribute, createObjectElement
-//     // });
-//     return <h1 inc={objectNode.inc} size={objectNode.inc} onClick={objectNode.onClick}>{objectNode[tagName]}...{objectNode.inc}</h1>
-// })
-// const HTML = <h3>
-//     {inc}sssss
-//     <node inc={inc} onClick={(e, el) => {
-//         console.log("🚀 --> file: APP.tsx --> line 15 --> e,el", e, el);
-
-//     }}>  1212</node>
-// </h3 >
-// setInterval(() => {
-//     inc++
-//     // console.log("🚀 --> III:"+  i,);
-// }, 1000)
-// kix(document.body, HTML)

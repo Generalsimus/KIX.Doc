@@ -23,13 +23,15 @@ export function Header() {
                     nextElementSibling.style.paddingTop = `${height}px`;
                 }
             }
+
             if (scrollY > offsetHeight) {
                 setNextElementMargin();
+
                 node.setAttribute("style", `
                 position: fixed;
                 width: 100%;
                 z-index: 888888888;
-                transform: translateY(-${Math.max(100 + (((offsetHeight - scrollY) / offsetHeight) * 100), 0)}%);
+                transform: translateY(-${Math.max(100 + ((((offsetHeight - scrollY)) / offsetHeight) * 100), 0)}%);
                 `);
             } else {
                 setNextElementMargin(0)

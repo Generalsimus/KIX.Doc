@@ -8,7 +8,7 @@ export function Banner() {
         </svg>
         <div class="text-view flex items-center direction-column">
             <h1 class="text-title">The Fastest And Easiest <br />JavaScript Framework</h1>
-            <span class="text-decryption">Kicks is an app that helps you create high-performance apps easily and quickly</span>
+            <span class="text-decryption">Kix is an app that helps you create high-performance apps easily and quickly</span>
 
             <route-link href="/docs/" class="button">Get Started</route-link>
         </div>

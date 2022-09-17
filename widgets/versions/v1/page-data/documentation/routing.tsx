@@ -49,14 +49,15 @@ const emitCode3 = () => {
         "/page/2": "PADE 2",
         "/page/3": "PADE 3"
     }
-    let currentHref: JSX.Element | undefined = undefined
+    let emptyComponent = <div> Route Empty </div> 
+    let currentHref: JSX.Element | undefined = emptyComponent
     const paths = Object.keys(routes)
     const HTML = <>
         {(paths as any).map((href: keyof typeof routes) => {
             return <a href={href} onClick={(e) => {
                 e.preventDefault();
 
-                currentHref = href === "/page/1" ? <div> Route Empty </div> : <h1>{routes[href]}</h1>
+                currentHref = href === "/page/1" ? emptyComponent: <h1>{routes[href]}</h1>
             }}>{routes[href]}</a>
         })}
         {currentHref}
@@ -74,7 +75,7 @@ export const routingDocs: ObjectMultiItemsTypes = [
     }, {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",
-        code: "import kix from \"kix\"\r\n\r\nfunction Routing() {\r\n  return <>\r\n    <route-link href=\"\/\">PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\">PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\">PADE 3<\/route-link>\r\n\r\n    <route-switch path=\"\/\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <route-block \/>)",
+        code: "import kix from \"kix\"\r\n\r\nfunction Routing() {\r\n  return <>\r\n    <route-link href=\"\/\">PADE 1<\/route-link>\r\n    <route-link href=\"\/page\/2\">PADE 2<\/route-link>\r\n    <route-link href=\"\/page\/3\">PADE 3<\/route-link>\r\n\r\n    <route-switch path=\"\/\" component={<h1>PAGE 1<\/h1>} \/>\r\n    <route-switch path=\"\/page\/2\" component={<h1>PAGE 2<\/h1>} \/>\r\n    <route-switch path=\"\/page\/3\" component={<h1>PAGE 3<\/h1>} \/>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>)",
         emitCode: emitCode1
     }, [], [], {
         type: ObjectTypes.description,
