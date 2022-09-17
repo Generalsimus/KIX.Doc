@@ -1,0 +1,83 @@
+// import { DocPageSideBarRouts } from "../../.."
+import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx"
+import { componentsDocs } from "./components"
+import { createAttributeDocs } from "./createAttribute"
+import { createElementDocs } from "./createElement"
+import { routeEventsDocs } from "./routeEvents"
+import { introductionDocs } from "./introduction"
+import { parametersDocs } from "./Parameters"
+import { propsDocs } from "./props"
+import { quickStartDocs } from "./quick-start"
+import { routeToolsDocs } from "./routeTools"
+import { routingDocs } from "./routing"
+import { useListenerDocs } from "./useListener"
+import { eventsDocs } from "./events"
+
+
+
+
+
+export type DocPageSideBarRouts = {
+    [pageName: string]: Omit<DocPageSideBarRouts, "component"> | {
+        component: ObjectMultiItemsTypes
+    } | undefined
+}
+
+
+export const docPageData: DocPageSideBarRouts = {
+    "Getting Started": {
+        "Quick Start": {
+            component: quickStartDocs
+        },
+        "Introduction": {
+            component: introductionDocs
+
+        }
+    },
+    "Structure": {
+        "Components": {
+            component: componentsDocs,
+        },
+        "Props": {
+            component: propsDocs,
+        },
+        "Events": {
+            component: eventsDocs,
+        }
+    },
+    "Routing and Navigation": {
+        "Routing": {
+            component: routingDocs,
+        },
+        "Parameters": {
+            component: parametersDocs,
+        },
+        "Route Events": {
+            component: routeEventsDocs,
+        },
+        "Tools": {
+            component: routeToolsDocs,
+        }
+    },
+    "API Reference": {
+        "useListener()": {
+            component: useListenerDocs
+        },
+        "createElement()": {
+            component: createElementDocs
+        },
+        "createAttribute()": {
+            component: createAttributeDocs
+        }
+    }
+
+}
+// createAttribute("size", (node, attributeName, value, setAttribute) => {
+//     console.log({
+//         node, attributeName, value, setAttribute
+//     })
+//     return value
+// }, true);
+
+// let inc = 0
+// createElement

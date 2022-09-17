@@ -1,0 +1,26 @@
+$searchColor: #d9d9d9;
+.search-route-titles {
+  background-color: $searchColor;
+  padding: 5px 10px;
+  font-size: 12px;
+  svg {
+    width: 10px;
+    transform: rotate(-90deg);
+    fill: rgb(83, 83, 83);
+    margin: 0px 5px;
+  }
+}
+
+.search-result-text {
+  padding: 0px 15px;
+  &:last-child {
+    margin-bottom: 5px;
+  }
+  &:not(:last-child)::after {
+    margin: 5px 0px;
+    content: "";
+    height: 1px;
+    width: 100%;
+    background-color: $searchColor;
+  }
+}
