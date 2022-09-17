@@ -25,6 +25,8 @@ var HTML = <>
     </div>
     <Footer />
 </>
+// let ss = 0
 
+// ss = "ss"
 
 kix(document.body, HTML);

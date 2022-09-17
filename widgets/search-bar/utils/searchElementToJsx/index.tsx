@@ -1,6 +1,6 @@
 import { SearchElementsEnum, SearchElementType } from "../getSearchElements"
 import "./style.scss"
-import ArrowSVG from "../../../../icons/Arrow.svg"
+import ArrowSVG from "../../../../icons/Arrow.svg.jsx"
 import { cutStringTOMaxChars } from "./cutStringTOMaxChars"
 
 export const searchElementToJsx = (
