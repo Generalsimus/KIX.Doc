@@ -55,7 +55,7 @@ export const quickStartDocs: ObjectMultiItemsTypes = [
     },
     {
         type: ObjectTypes.command,
-        command: "npm start"
+        command: "kix start"
     }, [], [],
     {
         type: ObjectTypes.description,
