@@ -1,4 +1,4 @@
- 
+
 
 import { RoutePageComponent } from "../../..";
 import { CodeView } from "../../../../../ui/code/code-view";
@@ -49,9 +49,8 @@ export const HomePage: RoutePageComponent = () => {
                     }
                 ]} />
                 <div>
-                    <h1 class="home-page-title">A Simpliest Component</h1>
+                    <h1 class="home-page-title">{languageState.Text_71}</h1>
                     <p class="read-simple-text">
-
 
                         {languageState.Text_1}
                     </p>

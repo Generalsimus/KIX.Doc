@@ -8,7 +8,8 @@
                 "start": "node ./server.js",
                 "build": "webpack --mode=production",
                 "dist": "webpack --mode=production",
-                "serve": "webpack-dev-server --mode=development"
+                "serve": "webpack-dev-server --mode=development",
+                "dev": "webpack-dev-server --mode=development"
         },
         "author": "",
         "license": "ISC",
@@ -33,6 +34,6 @@
         },
         "dependencies": {
                 "express": "^4.18.1",
-                "kix": "3.7.1-beta.2"
+                "kix": "3.7.1-beta.7"
         }
 }

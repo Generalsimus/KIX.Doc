@@ -50,7 +50,7 @@ export const parametersDocs: ObjectMultiItemsTypes = [
         emitCode: emitCode5
     }, [], [], {
         type: ObjectTypes.description,
-        text: [`getGlobalParams() ფუნქცია შესაძლებლობას გაძლევთ აწარმოოთ გლობალური როუტინგის პარამეტრების კონტროლი`]
+        text: [`Text_62`]
     }, {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",

@@ -1,26 +1,7 @@
 import kix, { createAttribute } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
-// import kix, { createAttribute } from "kix";
-
-// createAttribute("font-size", (
-//     element,
-//     attributeName,
-//     value,
-//     setAttribute
-// ) => {
-//     element.style.fontSize = value + "em";
-// });
-
-// let value = false;
-
-// setInterval(() => {
-//     value = !value;
-// }, 1000);
-
-// const HTML = <h3 font-size={value ? 1 : 2}>Element</h3>;
-
-// kix(document.body, HTML);
+ 
 
 const emitCode1 = () => {
     createAttribute(
@@ -65,14 +46,14 @@ const emitCode3 = () => {
 export const createAttributeDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: [".createAttribute() ფუნქცია KIX ში"],
+        text: ["Text_66"],
     },
     [],
     [],
     {
         type: ObjectTypes.description,
         text: [
-            `აპლიკაცია გთავაზობთ შესაძლებლობას შექმნათ გლობალური აბსტარაქტული ატრიბუტები`,
+            `Text_67`,
         ],
     },
     {
@@ -86,7 +67,7 @@ export const createAttributeDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.description,
         text: [
-            `createAttribute ის true არგუმნეტი მიუთითებს დაბრუნებული მნიშვნელობის ავტომატურ განახლებას ელემენტზე`,
+            `Text_68`,
         ],
     },
     {
@@ -100,7 +81,7 @@ export const createAttributeDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.description,
         text: [
-            `მნშნველობის ყოველი ცლილება ავტომატურად უშვებს ატრიბუტის კონტროლერის ფუნციას`,
+            `Text_69`,
         ],
     },
     {

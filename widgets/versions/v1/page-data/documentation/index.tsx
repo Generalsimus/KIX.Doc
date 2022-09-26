@@ -12,6 +12,7 @@ import { routeToolsDocs } from "./routeTools"
 import { routingDocs } from "./routing"
 import { useListenerDocs } from "./useListener"
 import { eventsDocs } from "./events"
+import { useObjectListenerDocs } from "./useObjectListener"
 
 
 
@@ -62,6 +63,9 @@ export const docPageData: DocPageSideBarRouts = {
     "API Reference": {
         "useListener()": {
             component: useListenerDocs
+        },
+        "useObjectListener()": {
+            component: useObjectListenerDocs
         },
         "createElement()": {
             component: createElementDocs

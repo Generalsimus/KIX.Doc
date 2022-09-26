@@ -59,7 +59,7 @@ export const quickStartDocs: ObjectMultiItemsTypes = [
     }, [], [],
     {
         type: ObjectTypes.description,
-        text: [`აბპლიკაციის დასრულების შემდეგ `]
+        text: [`აბპლიკაციის დასრულების შემდეგ: `]
     },
     {
         type: ObjectTypes.command,

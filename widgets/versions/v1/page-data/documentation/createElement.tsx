@@ -1,20 +1,6 @@
 import { createElement } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
-// import kix, { useListener } from "kix";
-
-// createElement("abstract", (state, tagName) => {
-//     return <h1>INDEX: {state.index}</h1>;
-// });
-
-// let index = 0;
-// setInterval(() => {
-//     index++;
-// }, 1000);
-
-// const HTML = <abstract index={index}></abstract>;
-
-// kix(document.body, HTML);
 
 const emitCode1 = () => {
     createElement("abstract1", (tagState, tagName) => {
@@ -36,13 +22,13 @@ const emitCode2 = () => {
 export const createElementDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: [".createElement() ფუნქცია KIX ში"],
+        text: ["Text_63"],
     },
     [],
     [],
     {
         type: ObjectTypes.description,
-        text: [`აპლიკაცია გთავაზობთ შესაძლებლობას შექმნათ გლობალური აბსტარაქტული JSX ელემენტები`]
+        text: [`Text_64`]
     },
     {
         type: ObjectTypes.codeView,
@@ -54,7 +40,7 @@ export const createElementDocs: ObjectMultiItemsTypes = [
     [],
     {
         type: ObjectTypes.description,
-        text: [`აბსტრაქტულ ელემენტში შემოსული ატრიბუტები ისეთივე დინამიურია როგორც ნებისმიერ ტეგში არსებული ატრიბუტი`]
+        text: [`Text_65`]
     },
     {
         type: ObjectTypes.codeView,

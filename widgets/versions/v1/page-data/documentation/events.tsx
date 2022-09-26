@@ -1,17 +1,6 @@
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
-// import kix from "kix";
 
-// let value = "value"
-
-// const HTML = <>
-//     <h3>{value}</h3>
-//     <input type="text" value={value} onInput={(event, element) => {
-//         value = element.value
-//     }} />
-// </>
-
-// kix(document.body, HTML);
 const emitCode1 = () => {
     return (
         <div
@@ -36,13 +25,13 @@ const emitCode2 = () => {
 export const eventsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: ["HTML ევენთები KIX ში"],
+        text: ["Text_59"],
     },
     [],
     [],
     {
         type: ObjectTypes.description,
-        text: [`აპლიკაციაში ჩვეულებრივ ევენთთის არგუმენტთან ერთად შემოდის HTML ელემენტიც რომელზეც განხორიელდა ევენთი`],
+        text: [`Text_60`],
     },
     {
         type: ObjectTypes.codeView,
@@ -54,7 +43,7 @@ export const eventsDocs: ObjectMultiItemsTypes = [
     [],
     {
         type: ObjectTypes.description,
-        text: [`აპლიკაცია გთავაზობთ მაქსიმალურად მარტივ სტრუქტურას ევენთების საკონტროლებლად`],
+        text: [`Text_61`],
     },
     {
         type: ObjectTypes.codeView,

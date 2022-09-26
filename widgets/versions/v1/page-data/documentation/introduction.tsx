@@ -56,30 +56,25 @@ const emitCode3 = () => {
 export const introductionDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: ["შესავალი"],
+        text: ["Text_58"],
     },
     [],
     [],
     {
         type: ObjectTypes.description,
         text: [
-            `KIX გთავაზობთ სტატიკურ რენდერირებად კომპონენტებს, დინამიურად ცვლად JSX
-             ელემენტებს შორის მოთავსებულ ცვლადებს, სტაატიკურ კომპონენტებს 
-             დინამიურად ცვლადი props ებით ისე რომ არ ხდება
-              კომპონეტის გადარენდერება.`,
+            `Text_53`,
             [], [],
-            ` ეს ყველაფერი ხდება მაქსიმალურად მინიმალიზირებული 
-              კოდით რაც უზრუნველყოფს კომპონენტების 
-              სწრაფ ჩატვირთვას`,
+            `Text_54`,
             [], [],
-            `აპლიკაცია აქვს სრული typescript ის და javascript ის მხარდაჭერა`
+            `Text_55`
         ],
     },
     [], [],
     {
         type: ObjectTypes.description,
         text: [
-            `ნებისმიერი JSX ელემენტებს შორის მოთავსებული ცვლადი ან ობიექტის ფროფერთი KIX ში დინამიურად იცვლება მისი მნიშვნელობის შეცვლისთანავე`
+            `Text_56`
         ],
     },
     {
@@ -92,7 +87,7 @@ export const introductionDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.description,
         text: [
-            `აპლიკაცია გთავაზობთ სრულიად სტატიკურ კომპონენტებს დინამიური props ელემენტებით`
+            `Text_57`
         ],
     },
     {
