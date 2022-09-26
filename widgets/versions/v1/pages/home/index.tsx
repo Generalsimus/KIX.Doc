@@ -57,7 +57,7 @@ export const HomePage: RoutePageComponent = () => {
                 </div>
             </div>
             <div class="install-instruction flex">
-                <p class="read-simple-text">{languageState.Text_1}</p>
+                <p class="read-simple-text">{languageState.Text_2}</p>
                 <div class="run-commands-list flex direction-column items-start">
                     <CommandView command="npm i -g kix" />
                     <CommandView command="kix new app-name" />
