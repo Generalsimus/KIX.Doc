@@ -1,5 +1,38 @@
-import { ObjectMultiItemsTypes, ObjectTypes } from "../../../objects-to-jsx";
+import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx"
+import { StringTypeEnum } from "../../../../objects-to-jsx/string-to-jsx"
+import { buyMeACoffeeSVG } from "./icons/buyMeACoffee.svg"
+import { openCollectiveSVG } from "./icons/openCollective.svg"
+import { patreonSVG } from "./icons/patreon.svg"
+import { paypalSVG } from "./icons/paypal.svg"
+import "./style.scss"
 
+const supportLinks: Array<{
+    title: string
+    link: string
+    svgIcon: JSX.Element
+}> = [
+        {
+            title: "Buy Me a Pizza",
+            link: "https://www.buymeacoffee.com/kixjs",
+            svgIcon: buyMeACoffeeSVG,
+        }, 
+        //TODO: 100 ლაიქი გინდა რეპოზიტორზე :(
+        // {
+        //     title: "Open Collective",
+        //     link: "Open Collective",
+        //     svgIcon: openCollectiveSVG,
+        // }, 
+        {
+            title: "Patreon",
+            link: "https://www.patreon.com/kixjs",
+            svgIcon: patreonSVG,
+        },
+        {
+            title: "PayPal",
+            link: "https://paypal.me/kixjss",
+            svgIcon: paypalSVG,
+        }
+    ]
 
 
 export const sponsorPageData: ObjectMultiItemsTypes = [
@@ -31,6 +64,24 @@ export const sponsorPageData: ObjectMultiItemsTypes = [
                     </g>
                 </g>
             </svg>
+        </div>
+    }, [], [], [], [], {
+        type: ObjectTypes.description,
+        text: ["Text_72", {
+            type: StringTypeEnum.url,
+            url: "https://www.linkedin.com/in/soso-tsertsvadze-795565204/",
+            text: ['Text_73']
+        }, "Text_74"],
+        size: 5
+    },[], {
+        type: ObjectTypes.jsx,
+        jsx: <div class="flex content-center sponsors-resource-links">
+            {supportLinks.map(({ svgIcon, title, link }) => {
+                return <a class="flex items-center resource" href={link} target="_blank">
+                    <div class="flex items-center">{svgIcon}</div>
+                    <span class="sponsor-name flex w100 content-center">{title}</span>
+                </a>
+            })}
         </div>
     },
 ]

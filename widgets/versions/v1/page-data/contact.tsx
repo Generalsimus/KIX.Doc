@@ -4,7 +4,7 @@ import { StringTypeEnum } from "../../../objects-to-jsx/string-to-jsx";
 
 const socialLinks = {
     Linkedin: "https://www.linkedin.com/groups/9018453/",
-    Twitter: "https://twitter.com/kix_js",
+    Twitter: "https://twitter.com/kixjsx",
     Github: "https://github.com/Generalsimus/KIX",
     Discord: "https://discord.gg/JHDPzyF4fX",
     Facebook: "https://www.facebook.com/groups/916841675790603",
