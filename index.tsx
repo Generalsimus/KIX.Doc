@@ -7,7 +7,6 @@ import { stringToRoutePath } from "./utils/stringToRoutePath";
 import { HomePage } from "./widgets/versions/v1/pages/home";
 import kix, { useListener } from "kix";
 
-
 var HTML = (
     <>
         <Header />

@@ -44,10 +44,10 @@ const emitCode1 = () => {
 export const useObjectListenerDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: [".useObjectListener() ფუნქცია KIX ში"]
+        text: ["Text_75"]
     }, {
         type: ObjectTypes.description,
-        text: [`useObjectListener() ფუნქცია ახდენს მასში ჩაწოდებული ომიექტის ფროფერთების ცვლილების მოსმენას`]
+        text: [`Text_76`]
     }, [], [], {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",

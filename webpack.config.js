@@ -77,6 +77,21 @@ module.exports = function (env, argv) {
     plugins: [
       new HtmlWebpackPlugin({
         template: indexHtmlFile,
+        minify: {
+          html5: true,
+          collapseWhitespace: true,
+          minifyCSS: true,
+          minifyJS: true,
+          minifyURLs: false,
+          removeAttributeQuotes: true,
+          removeComments: true,
+          removeEmptyAttributes: true,
+          removeOptionalTags: true,
+          removeRedundantAttributes: true,
+          removeScriptTypeAttributes: true,
+          removeStyleLinkTypeAttributes: true,
+          useShortDoctype: true
+        }
       }),
       new CopyWebpackPlugin({
         patterns: [{ from: publicDirectory, to: outputDirectory }],
