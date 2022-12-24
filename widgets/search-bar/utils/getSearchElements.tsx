@@ -1,5 +1,5 @@
 import { StringType } from "../../objects-to-jsx/string-to-jsx";
-import { DocPageSideBarRouts } from "../../versions/v1/page-data/documentation";
+import { DocPageSideBarRouts } from "../../versions/v3/page-data/documentation";
 import { getDocComponentItems } from "./getDocComponentItems";
 
 export enum SearchElementsEnum {

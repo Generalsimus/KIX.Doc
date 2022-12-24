@@ -6,7 +6,7 @@ import { CommandView } from "../../../../../ui/command-view";
 import { Banner } from "../../../../banner";
 import { languageState } from "../../../../language-switch";
 import "./style.scss";
-function render() {
+const render = () => {
     return <div>Hello World!</div>
 }
 
@@ -56,6 +56,7 @@ export const HomePage: RoutePageComponent = () => {
                     </p>
                 </div>
             </div>
+            {/* <iframe frameborder="0" width="100%" height="500px" src="https://replit.com/@TotoTotoroto/KIX?v=1&embed=true&theme=replitLight"></iframe> */}
             <div class="install-instruction flex">
                 <p class="read-simple-text">{languageState.Text_2}</p>
                 <div class="run-commands-list flex direction-column items-start">

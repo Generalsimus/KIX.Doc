@@ -9,8 +9,8 @@ import { SponsorPage } from "./pages/sponsor";
 
 
 
-export const v1 = {
-  v: 1,
+export const v3 = {
+  v: 3,
   pages: {
     "Docs": DocumentationPage,
     "Sponsor": SponsorPage,

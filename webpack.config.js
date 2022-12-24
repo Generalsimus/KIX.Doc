@@ -2,18 +2,17 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { getTransformers } = require("kix/transformers");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
-
-
+const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
 
 module.exports = function (env, argv) {
-  const isEnvDevelopment = argv.mode === 'development';
+  const getOption = (name) => env?.[name] || argv?.[name];
+
+  const isEnvDevelopment = getOption("mode") === "development";
   const publicDirectory = path.resolve(__dirname, "public");
-  const outputDirectory = path.resolve(__dirname, "dist");
+  const outputDirectory = path.resolve(__dirname, getOption("outDir") || "dist");
   const indexHtmlFile = path.resolve(__dirname, "index.html");
   const tsconfigFile = path.resolve(__dirname, "tsconfig.json");
-  const devPort = parseInt(argv.port) || 2222
-
+  const devPort = parseInt(getOption("port")) || 2206;
 
   return {
     entry: {
@@ -22,7 +21,8 @@ module.exports = function (env, argv) {
     module: {
       rules: [
         {
-          test: /.(ts|((t|j)sx)|json)$/i,
+          test: /.(ts|((t|j)sx?)|json)$/i,
+          exclude: path.resolve(__dirname, "node_modules"),
           use: [
             {
               loader: "ts-loader",
@@ -48,12 +48,12 @@ module.exports = function (env, argv) {
                 // modules: true,
                 url: true,
                 import: true,
-              }
+              },
             },
             { loader: "postcss-loader" },
             { loader: "sass-loader" },
-          ]
-        }
+          ],
+        },
       ],
     },
     resolve: {
@@ -64,7 +64,7 @@ module.exports = function (env, argv) {
       path: outputDirectory,
       clean: true,
       asyncChunks: true,
-      publicPath: "/"
+      publicPath: "/",
     },
     devServer: {
       static: publicDirectory,
@@ -90,16 +90,16 @@ module.exports = function (env, argv) {
           removeRedundantAttributes: true,
           removeScriptTypeAttributes: true,
           removeStyleLinkTypeAttributes: true,
-          useShortDoctype: true
-        }
+          useShortDoctype: true,
+        },
       }),
       new CopyWebpackPlugin({
         patterns: [{ from: publicDirectory, to: outputDirectory }],
       }),
       new ForkTsCheckerWebpackPlugin({
         typescript: { configFile: tsconfigFile },
-        devServer: isEnvDevelopment
-      })
+        devServer: isEnvDevelopment,
+      }),
     ],
   };
-}
+};

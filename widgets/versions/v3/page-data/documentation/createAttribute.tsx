@@ -1,11 +1,11 @@
 import kix, { createAttribute } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
- 
+
 
 const emitCode1 = () => {
     createAttribute(
-        "attribute",
+        "isError",
         (element, attributeName, value, setAttribute) => {
             element.style.color = value ? "red" : "blue";
         }
@@ -14,7 +14,7 @@ const emitCode1 = () => {
     setInterval(() => {
         value = !value;
     }, 1000);
-    return <h3 attribute={value}>Element</h3>;
+    return <h3 isError={value}>Element</h3>;
 };
 const emitCode2 = () => {
     createAttribute(
@@ -59,7 +59,7 @@ export const createAttributeDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.codeView,
         fileName: "1.tsx",
-        code: 'import kix, { createAttribute } from "kix";\r\n\r\n\r\ncreateAttribute("attribute", (\r\n    element,\r\n    attributeName,\r\n    value,\r\n    setAttribute\r\n) => {\r\n    element.style.color = value ? "red" : "blue";\r\n});\r\n\r\nlet value = false;\r\n\r\nsetInterval(() => {\r\n    value = !value;\r\n}, 1000);\r\n\r\nconst HTML = <h3 attribute={value}>Element</h3>;\r\n\r\nkix(document.body, HTML);',
+        code: 'import kix, { createAttribute } from "kix";\r\n\r\n\r\ncreateAttribute("isError", (\r\n    element,\r\n    attributeName,\r\n    value,\r\n    setAttribute\r\n) => {\r\n    element.style.color = value ? "red" : "blue";\r\n});\r\n\r\nlet value = false;\r\n\r\nsetInterval(() => {\r\n    value = !value;\r\n}, 1000);\r\n\r\nconst HTML = <h3 isError={value}>Element</h3>;\r\n\r\nkix(document.body, HTML);',
         emitCode: emitCode1,
     },
     [],

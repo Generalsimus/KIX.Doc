@@ -1,11 +1,12 @@
+import kix from "kix";
+// import kix from "./web/index";
 import { Footer } from "./widgets/footer";
 import { Header } from "./widgets/header";
 import "./style.scss";
 import { ObjectKeys } from "./utils/ObjectKeys";
 import { currentVersionState } from "./widgets/versions";
 import { stringToRoutePath } from "./utils/stringToRoutePath";
-import { HomePage } from "./widgets/versions/v1/pages/home";
-import kix, { useListener } from "kix";
+import { HomePage } from "./widgets/versions/v3/pages/home";
 
 var HTML = (
     <>
@@ -35,5 +36,17 @@ var HTML = (
         <Footer />
     </>
 );
-
+const time = "TIME";
+console.time(time)
 kix(document.body, HTML);
+console.timeEnd(time)
+// const innerState = { inner: 0 }
+// const state = { value: innerState } as any
+// setInterval(() => {
+//     innerState.inner++
+// })
+
+// const HTML = <h1>{state.value.inner} | {state.value.inner + state.value.inner} </h1>
+
+
+// kix(document.body, HTML);

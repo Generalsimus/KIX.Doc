@@ -62,6 +62,7 @@ export function Header() {
 
             <div class={`menu-items flex items-center h100 ${burgerMenuStatus ? "active" : ""}`}>
                 {ObjectKeys(currentVersionState.pages).map((routeName) => {
+                    // console.log("🚀 --> file: index.tsx:65 --> {ObjectKeys --> routeName", routeName);
                     return <route-link href={stringToRoutePath(routeName)} onClick={onToggleDropMenu}>{routeName}</route-link>
                 })}
                 <a class="header-github-logo flex items-center" aria-label="Github" target="_blank" href="https://github.com/Generalsimus/KIX" >

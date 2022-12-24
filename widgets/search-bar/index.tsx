@@ -1,7 +1,7 @@
 import { useListener } from "kix";
 import { languageState } from "../language-switch";
 import { currentVersionState } from "../versions";
-import { DocPageSideBarRouts } from "../versions/v1/page-data/documentation";
+import { DocPageSideBarRouts } from "../versions/v3/page-data/documentation";
 import "./style.scss";
 import { getSearchElements } from "./utils/getSearchElements";
 import { searchElementsSortAndConvertToJsx } from "./utils/searchElementsSortAndConvertToJsx";

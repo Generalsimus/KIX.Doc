@@ -4,9 +4,9 @@ import kix, { Component } from "kix"
 import { DropDownSmallInput } from "../../ui/dropdown-input"
 import { ValueOf } from "../../generics"
 import { ObjectKeys } from "../../utils/ObjectKeys"
-import { v1 } from "./v1"
+import { v3 } from "./v3"
 import { ObjectMultiItemsTypes } from "../objects-to-jsx"
-import { sponsorPageData } from "./v1/page-data/sponsor"
+import { sponsorPageData } from "./v3/page-data/sponsor"
 
 export type RoutePageComponent = JSX.EL<{
     path: string;
@@ -15,18 +15,18 @@ export type RoutePageComponent = JSX.EL<{
 
 
 class VersionController extends Component {
-    versions:Record<number, typeof v1> = {
-        [v1.v]: v1,
-        [2]: {
-            ...v1,
-            v: 2,
-            pagesData: {
-                ...v1.pagesData,
-                sponsor: [],
-            }
-        }
+    versions:Record<number, typeof v3> = {
+        [v3.v]: v3,
+        // [4]: {
+        //     ...v3,
+        //     v: 4,
+        //     pagesData: {
+        //         ...v3.pagesData,
+        //         sponsor: [],
+        //     }
+        // }
     }
-    currentVersionState: typeof v1 = this.setVersionName();
+    currentVersionState: typeof v3 = this.setVersionName();
     constructor() {
         super();
     }

@@ -4,6 +4,7 @@
   border-bottom: 1px solid #e5e5e5;
   position: relative;
   overflow: visible;
+
   .mini-inputs {
     gap: 20px;
     margin-right: 10px;
@@ -56,11 +57,9 @@
       }
     }
   }
-  @media only screen and (max-width: 750px) {
-    .search {
-      width: 100%;
-    }
-  }
+
+
+
   @media only screen and (max-width: 1200px) {
     .search {
       padding-left: 50px;
@@ -91,9 +90,11 @@
     .mini-inputs {
       margin-right: 35px;
     }
+
     .logo {
       padding-left: 0 !important;
     }
+
     .menu {
       .menu-items:not(.active) {
         // display: none;
@@ -106,6 +107,7 @@
 
       .burger-menu {
         display: flex;
+
         .burger-container {
           // width: 20px;
           // height: 20px;
@@ -138,9 +140,31 @@
       width: 50vw;
 
       a {
-        padding: 25px 15px;
-        height: auto;
+        padding: 25px 15px !important;
+        height: 60px !important;
         width: 100%;
+      }
+    }
+  }
+  
+  @media only screen and (max-width: 750px) {
+    .search {
+      width: 100%;
+    }
+
+    .menu-items {
+
+      a {
+        height: 50px !important;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 500px) { 
+    .menu-items {
+
+      a {
+        height: 40px !important;
       }
     }
   }
