@@ -1,5 +1,4 @@
-import kix from "kix";
-// import kix from "./web/index";
+import kix from "kix"; 
 import { Footer } from "./widgets/footer";
 import { Header } from "./widgets/header";
 import "./style.scss";
@@ -39,14 +38,28 @@ var HTML = (
 const time = "TIME";
 console.time(time)
 kix(document.body, HTML);
-console.timeEnd(time)
-// const innerState = { inner: 0 }
-// const state = { value: innerState } as any
-// setInterval(() => {
-//     innerState.inner++
-// })
-
-// const HTML = <h1>{state.value.inner} | {state.value.inner + state.value.inner} </h1>
+console.timeEnd(time) 
+// const state = { value: [0, 4, 7, 4] }
+// setTimeout(() => {
+//     state.value = []
+// }, 3000)
 
 
-// kix(document.body, HTML);
+// const HTML1 = <h1>{state.value} </h1>
+
+// kix(document.body, HTML1);
+
+
+// function Routing() {
+//     return <>
+//         <route-link href="/page/1">PADE 1</route-link>
+//         <route-link href="/page/2">PADE 2</route-link>
+//         <route-link href="/page/3">PADE 3</route-link>
+
+//         <route-switch path="/page/1" component={<h1>PAGE 1</h1>} />
+//         <route-switch path="/page/2" component={<h1>PAGE 2</h1>} />
+//         <route-switch path="/page/3" component={<h1>PAGE 3: {() => Math.random()})</h1>} />
+//     </>
+// }
+
+// kix(document.body, <Routing />)
