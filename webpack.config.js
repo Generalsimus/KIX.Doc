@@ -2,7 +2,7 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { getTransformers } = require("kix/transformers");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
+const { ts } = require("webpack-ts-load")
 
 module.exports = function (env, argv) {
   const getOption = (name) => env?.[name] || argv?.[name];
@@ -11,29 +11,45 @@ module.exports = function (env, argv) {
   const publicDirectory = path.resolve(__dirname, "public");
   const outputDirectory = path.resolve(__dirname, getOption("outDir") || "dist");
   const indexHtmlFile = path.resolve(__dirname, "index.html");
-  const tsconfigFile = path.resolve(__dirname, "tsconfig.json");
   const devPort = parseInt(getOption("port")) || 2206;
 
   return {
     entry: {
-      index: "./index.tsx",
+      index: "./src/index.tsx",
     },
     module: {
       rules: [
         {
-          test: /.(ts|((t|j)sx?)|json)$/i,
+          test: /.(((t|j)sx?)|json|svg)$/i,
           exclude: path.resolve(__dirname, "node_modules"),
           use: [
             {
-              loader: "ts-loader",
+              loader: "webpack-ts-load",
               options: {
-                configFile: tsconfigFile,
                 compilerOptions: {
-                  sourceMap: isEnvDevelopment,
+                  sourceMap: isEnvDevelopment
                 },
-                getCustomTransformers: getTransformers,
+                extensionsSupport: {
+                  ".svg": {
+                    extension: ts.Extension.Js,
+                    scriptKind: ts.ScriptKind.JS
+                  }
+                },
+                transformers: getTransformers(),
               },
-            },
+            }
+          ],
+        },
+        {
+          test: /.svg$/,
+          use: [
+            {
+              loader: '@svgr/webpack',
+              options: {
+                jsxRuntime: "automatic",
+                babel: false,
+              }
+            }
           ],
         },
         {
@@ -53,7 +69,7 @@ module.exports = function (env, argv) {
             { loader: "postcss-loader" },
             { loader: "sass-loader" },
           ],
-        },
+        }
       ],
     },
     resolve: {
@@ -77,28 +93,10 @@ module.exports = function (env, argv) {
     plugins: [
       new HtmlWebpackPlugin({
         template: indexHtmlFile,
-        minify: {
-          html5: true,
-          collapseWhitespace: true,
-          minifyCSS: true,
-          minifyJS: true,
-          minifyURLs: false,
-          removeAttributeQuotes: true,
-          removeComments: true,
-          removeEmptyAttributes: true, 
-          removeRedundantAttributes: true,
-          removeScriptTypeAttributes: true,
-          removeStyleLinkTypeAttributes: true,
-          useShortDoctype: true,
-        },
       }),
       new CopyWebpackPlugin({
         patterns: [{ from: publicDirectory, to: outputDirectory }],
-      }),
-      new ForkTsCheckerWebpackPlugin({
-        typescript: { configFile: tsconfigFile },
-        devServer: isEnvDevelopment,
-      }),
+      })
     ],
   };
 };
