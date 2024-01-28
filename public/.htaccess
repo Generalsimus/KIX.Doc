@@ -1,9 +1,9 @@
 
-ErrorDocument 400 https://kixjs.ml/400
-ErrorDocument 401 https://kixjs.ml/401
-ErrorDocument 403 https://kixjs.ml/403
-ErrorDocument 404 https://kixjs.ml/404
-ErrorDocument 503 https://kixjs.ml/503
+ErrorDocument 400 https://kixdev.io/400
+ErrorDocument 401 https://kixdev.io/401
+ErrorDocument 403 https://kixdev.io/403
+ErrorDocument 404 https://kixdev.io/404
+ErrorDocument 503 https://kixdev.io/503
 
 
 RewriteEngine on
