@@ -39,6 +39,7 @@ const time = "TIME";
 console.time(time)
 kix(document.body, HTML);
 console.timeEnd(time) 
+export default HTML
 // const state = { value: [0, 4, 7, 4] }
 // setTimeout(() => {
 //     state.value = []
