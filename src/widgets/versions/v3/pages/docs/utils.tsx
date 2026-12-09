@@ -1,6 +1,7 @@
  
 import { ObjectKeys } from "../../../../../utils/ObjectKeys";
 import { stringToRoutePath } from "../../../../../utils/stringToRoutePath";
+import { withBase } from "../../../../../utils/base";
 import { objectsToJsx } from "../../../../objects-to-jsx";
 import { DocPageSideBarRouts } from "../../page-data/documentation";
 
@@ -21,7 +22,7 @@ export const docRouteComponentsToJsx = (
             const currentPath = index === 0 && pageIndex === 0 ? basePath : routePath
 
 
-            return <route-switch path={currentPath} unique={true} component={<div>{objectsToJsx(routeComponent.component)}</div >} />
+            return <route-switch path={withBase(currentPath)} unique={true} component={<div>{objectsToJsx(routeComponent.component)}</div >} />
         } else {
             return docRouteComponentsToJsx(routeComponent, basePath, routePath, pageIndex)
         }
@@ -55,7 +56,7 @@ export const docRouteSwitchTabsToJsx = (
             if (isComponent) {
                 const currentPath = index === 0 && pageIndex === 0 ? basePath : routePath;
 
-                return <route-link href={currentPath} class={"flex content-between "}>
+                return <route-link href={withBase(currentPath)} class={"flex content-between "}>
                     {nameToJsx}
                 </route-link>
 

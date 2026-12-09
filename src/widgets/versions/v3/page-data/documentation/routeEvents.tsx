@@ -1,40 +1,49 @@
-import kix from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
+import { demoRouter } from "./demo-router";
 
-
+// The demo uses the stand-in router (see demo-router.tsx): its onNavigate plays the popstate
+// listener of the shown code.
 
 const emitCode1 = () => {
-    const routes = {
-        "/": "PADE 1",
-        "/page/2": "PADE 2",
-        "/page/3": "PADE 3"
-    }
-    let counter = 1
-    let currentHref: JSX.Element | undefined = <h1>Count {counter}</h1>
-    const paths = Object.keys(routes)
-    const HTML = <>
-        {(paths as any).map((href: keyof typeof routes) => {
-            return <a href={href} onClick={(e) => {
-                e.preventDefault();
-                counter++
-                currentHref = <h1>Count {counter}</h1>
-            }}>{routes[href]}</a>
-        })}
-        {currentHref}
-    </>
-    return HTML
-}
+    let changes = 0;
+    const { Link } = demoRouter("/", () => {
+        changes++;
+    });
+
+    return <>
+        <Link href="/">Home</Link> · <Link href="/page/2">Page 2</Link> · <Link href="/page/3">Page 3</Link>
+        <h1>Route changes: {changes}</h1>
+    </>;
+};
+
 export const routeEventsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
         text: ["Text_23"]
-    }, [], {
+    }, {
         type: ObjectTypes.description,
-        text: [`Text_24`]
+        text: ["Text_24"]
     }, {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix from \"kix\"\r\n\r\nfunction Routing() {\r\n    let routeCount = 1;\r\n    window.addEventListener(\"popstate\", () => {\r\n        routeCount++\r\n    });\r\n    return <>\r\n        <route-link href=\"\/\">PADE 1<\/route-link>\r\n        <route-link href=\"\/page\/2\">PADE 2<\/route-link>\r\n        <route-link href=\"\/page\/3\">PADE 3<\/route-link>\r\n\r\n        <route-switch path=\"\/\" unique={true} component={<h1>Count {routeCount}<\/h1>} \/>\r\n        <route-switch path=\"\/page\/2\" component={<h1>Count {routeCount}<\/h1>} \/>\r\n        <route-switch path=\"\/page\/3\" component={<h1>Count {routeCount}<\/h1>} \/>\r\n    <\/>\r\n}\r\n\r\nkix(document.body, <Routing \/>);",
+        fileName: "popstate.jsx",
+        code: `import kix from "kix";
+
+function App() {
+  let changes = 0;
+  window.addEventListener("popstate", () => {
+    changes++;
+  });
+
+  return <>
+    <route-link href="/">Home</route-link>
+    <route-link href="/page/2">Page 2</route-link>
+    <route-link href="/page/3">Page 3</route-link>
+
+    <h1>Route changes: {changes}</h1>
+  </>;
+}
+
+kix(document.body, <App />);`,
         emitCode: emitCode1
     },
-] 
+]

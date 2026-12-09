@@ -1,67 +1,72 @@
 .documentation-page {
-  // padding: 0 200px;
-  // width: 90%;
   margin: 0px auto;
   flex: 1;
 
   .menu-tabs {
     opacity: 1;
     transition: all 0.2s ease-out;
-    background-color: #ebebeb;
-    border-right: 1px solid #e5e5e5;
+    background-color: var(--bg-muted);
+    border-right: 1px solid var(--border);
     width: 350px;
     padding: 15px 0px;
   }
+
+  // The text column: at most $contentWidth wide, and never closer than the padding to the edges.
   $contentWidth: 50em;
   .menu-tab-content {
     opacity: 1;
-    width: $contentWidth;
+    width: 100%;
+    max-width: calc(#{$contentWidth} + 48px);
+    min-width: 0;
+    padding: 0 24px;
+    box-sizing: border-box;
     margin: 50px auto;
+
     > * {
       width: 100%;
+      min-width: 0;
     }
-    // overflow: hidden;
-    .title-text {
+
+    // The pages separate blocks with line breaks: a fixed, smaller gap instead of a full line each.
+    br {
+      display: block;
+      content: "";
+      margin-top: 10px;
+    }
+
+    .description-text {
+      line-height: 1.65;
     }
   }
 
+  // The button that opens the docs menu on small screens.
   .tabs-burger-switch {
     display: none;
-    $burger-color: #4f4f4f;
     position: fixed;
     bottom: 0;
     right: 0;
-    margin: 15px;
-    background-color: #ebebeb;
-    height: 80px;
-    width: 80px;
+    margin: 16px;
+    height: 52px;
+    width: 52px;
     border-radius: 50%;
     cursor: pointer;
-    border: 1px solid #{$burger-color};
-    box-shadow: 0 0 10px 0px #{$burger-color};
+    z-index: 5;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px var(--shadow);
 
     .burger-container {
+      transform: scale(0.75);
+
       > * {
-        background-color: #{$burger-color};
+        background-color: var(--text);
       }
     }
   }
+
   @media only screen and (max-width: 1300px) {
-    // .menu-tab-content {
-    //   width: $contentWidth * 0.95;
-    // }
     .menu-tabs {
       width: 300px;
-    }
-  }
-  @media only screen and (max-width: 1200px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.85;
-    }
-  }
-  @media only screen and (max-width: 1085px) {
-    .menu-tab-content {
-      width: $contentWidth;
     }
   }
 
@@ -71,13 +76,10 @@
         width: calc(100% - 200px);
       }
     }
-    .menu-tab-content {
-      width: $contentWidth * 0.85;
-    }
   }
+
   @media only screen and (max-width: 800px) {
     .code-result-view {
-      $scaleSize: 1;
       .tab-code {
         .code {
           width: 100%;
@@ -85,62 +87,19 @@
         flex-direction: column-reverse;
         .result {
           border-left: none;
-          border-top: 1px solid #ebebeb;
+          border-top: 1px solid var(--border);
         }
       }
     }
   }
 
-  @media only screen and (max-width: 750px) {
+  @media only screen and (max-width: 600px) {
     .menu-tab-content {
-      width: $contentWidth * 0.8;
+      padding: 0 16px;
+      margin: 32px auto;
     }
   }
-  @media only screen and (max-width: 700px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.75;
-    }
-  }
-  @media only screen and (max-width: 660px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.7;
-    }
-  }
-  @media only screen and (max-width: 630px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.6;
-    }
-  }
-  @media only screen and (max-width: 530px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.55;
-    }
-  }
-  @media only screen and (max-width: 500px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.5;
-    }
-  }
-  @media only screen and (max-width: 450px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.48;
-    }
-  }
-  @media only screen and (max-width: 430px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.44;
-    }
-  }
-  @media only screen and (max-width: 400px) {
-    .menu-tab-content {
-      width: $contentWidth * 0.4;
-    }
-  }
-  @media only screen and (max-width: 400px) {
-    .menu-tab-content {
-      max-width: 100%;
-    }
-  }
+
   @media only screen and (max-width: 1085px) {
     .tabs-burger-switch {
       display: flex;

@@ -20,20 +20,20 @@
     top: calc(100% + 10px);
     left: 0;
     z-index: 5;
-    background-color: #fff;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+    background-color: var(--bg);
+    box-shadow: 0 0 4px var(--shadow);
     border-radius: 3px;
     padding: 5px 0px;
   }
   .search-empty {
-    background-color: #d9d9d9;
+    background-color: var(--bg-hover);
     padding: 5px 15px;
     white-space: nowrap;
     text-overflow: ellipsis;
     width: 100%;
     overflow: hidden;
     font-weight: 500;
-    color: #4c4c4c;
+    color: var(--text-muted);
   }
   &.active {
     .search-content {

@@ -1,57 +1,44 @@
 import { Component } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
+
 const emitCode1 = () => {
-    let state = {
-        stateValue: 0
-    };
-    let variableValue = 0;
-    setInterval(() => {
-        variableValue++
-        state.stateValue++
-    }, 1000)
-    return <>
-        <h3>{variableValue}</h3>
-        <h3>{state.stateValue}</h3>
-    </>
-}
-
-const emitCode2 = () => {
-    function FuncComponent(props: { value: number }) {
-        return <h3>Value: {props.value}</h3>
-    }
-
-    let variableValue = 0;
+    let count = 0;
+    const user = { name: "Naomi", visits: 0 };
 
     setInterval(() => {
-        variableValue++
+        count++;
+        user.visits++;
     }, 1000);
 
-    return <FuncComponent value={variableValue} />
-}
+    return <>
+        <h3>Count: {count}</h3>
+        <h3>{user.name} visited {user.visits} times</h3>
+    </>;
+};
 
+const emitCode2 = () => {
+    function Clock(props: { seconds: number }) {
+        return <h3>Seconds: {props.seconds}</h3>;
+    }
+
+    let seconds = 0;
+    setInterval(() => seconds++, 1000);
+
+    return <Clock seconds={seconds} />;
+};
 
 const emitCode3 = () => {
-
-    class ClassComponent extends Component<{ value: number }> {
+    class Clock extends Component<{ seconds: number }> {
         render() {
-            return <h3>Value: {this.value}</h3>
+            return <h3>Seconds: {this.seconds}</h3>;
         }
     }
 
-    let variableValue = 0;
+    let seconds = 0;
+    setInterval(() => seconds++, 1000);
 
-    setInterval(() => {
-        variableValue++
-    }, 1000);
-
-    return <ClassComponent value={variableValue} />
-
-}
-
-
-
-
-
+    return <Clock seconds={seconds} />;
+};
 
 export const introductionDocs: ObjectMultiItemsTypes = [
     {
@@ -62,33 +49,36 @@ export const introductionDocs: ObjectMultiItemsTypes = [
     [],
     {
         type: ObjectTypes.description,
-        text: [
-            `Text_53`,
-            [], [],
-            `Text_54`,
-            [], [],
-            `Text_55`
-        ],
+        text: ["Text_53", [], [], "Text_54", [], [], "Text_55"],
     },
     [], [],
     {
         type: ObjectTypes.description,
-        text: [
-            `Text_56`
-        ],
+        text: ["Text_56"],
     },
     {
         type: ObjectTypes.codeView,
-        fileName: "3.tsx",
-        code: "import kix from \"kix\";\r\n\r\nlet variableValue = 0;\r\nlet state = {\r\n    stateValue: 0\r\n};\r\n\r\n\r\n\r\nsetInterval(() => {\r\n    variableValue++\r\n    state.stateValue++\r\n}, 1000);\r\n\r\n\r\nconst HTMl = <>\r\n    <h3>{variableValue}<\/h3>\r\n    <h3>{state.stateValue}<\/h3>\r\n<\/>;\r\n\r\nkix(document.body, HTMl);",
+        fileName: "state.jsx",
+        code: `import kix from "kix";
+
+let count = 0;
+const user = { name: "Naomi", visits: 0 };
+
+setInterval(() => {
+  count++;        // updates the first <h3>
+  user.visits++;  // updates the second <h3>
+}, 1000);
+
+kix(document.body, <>
+  <h3>Count: {count}</h3>
+  <h3>{user.name} visited {user.visits} times</h3>
+</>);`,
         emitCode: emitCode1
     },
     [], [],
     {
         type: ObjectTypes.description,
-        text: [
-            `Text_57`
-        ],
+        text: ["Text_57"],
     },
     {
         type: ObjectTypes.codeViewTabs,
@@ -97,24 +87,47 @@ export const introductionDocs: ObjectMultiItemsTypes = [
                 typeName: "JavaScript",
                 files: [
                     {
-                        fileName: "1.jsx",
-                        code: "import kix from \"kix\"\r\n\r\nfunction FuncComponent(props) {\r\n    return <h3>Value: {props.value}<\/h3>\r\n}\r\n\r\nlet variableValue = 0;\r\n\r\nsetInterval(() => {\r\n    variableValue++\r\n}, 1000);\r\n\r\nkix(document.body, <FuncComponent value={variableValue} \/>);",
+                        fileName: "props.jsx",
+                        code: `import kix from "kix";
+
+function Clock(props) {
+  return <h3>Seconds: {props.seconds}</h3>;
+}
+
+let seconds = 0;
+setInterval(() => seconds++, 1000);
+
+kix(document.body, <Clock seconds={seconds} />);`,
                         emitCode: emitCode2
                     }
                 ]
             },
             {
-                typeName: "Typescript",
+                typeName: "TypeScript",
                 files: [
                     {
-                        fileName: "2.tsx",
-                        code: "import kix from \"kix\"\r\n\r\nfunction FuncComponent(props: { value: number }) {\r\n    return <h3>Value: {props.value}<\/h3>\r\n}\r\n\r\nlet variableValue = 0;\r\n\r\nsetInterval(() => {\r\n    variableValue++\r\n}, 1000);\r\n\r\nkix(document.body, <FuncComponent value={variableValue} \/>);",
+                        fileName: "props.tsx",
+                        code: `import kix from "kix";
+
+function Clock(props: { seconds: number }) {
+  return <h3>Seconds: {props.seconds}</h3>;
+}
+
+let seconds = 0;
+setInterval(() => seconds++, 1000);
+
+kix(document.body, <Clock seconds={seconds} />);`,
                         emitCode: emitCode2
                     }
                 ]
             }
         ]
-    }, [], [],
+    },
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_80"],
+    },
     {
         type: ObjectTypes.codeViewTabs,
         codes: [
@@ -122,18 +135,40 @@ export const introductionDocs: ObjectMultiItemsTypes = [
                 typeName: "JavaScript",
                 files: [
                     {
-                        fileName: "1.jsx",
-                        code: "import kix, { Component } from \"kix\";\r\n\r\nclass ClassComponent {\r\n    render() {\r\n        return <h3>Value: {this.value}<\/h3>\r\n    }\r\n}\r\n\r\nlet variableValue = 0;\r\n\r\nsetInterval(() => {\r\n    variableValue++\r\n}, 1000);\r\n\r\nkix(document.body, <ClassComponent value={variableValue} \/>);",
+                        fileName: "class.jsx",
+                        code: `import kix from "kix";
+
+class Clock {
+  render() {
+    return <h3>Seconds: {this.seconds}</h3>;
+  }
+}
+
+let seconds = 0;
+setInterval(() => seconds++, 1000);
+
+kix(document.body, <Clock seconds={seconds} />);`,
                         emitCode: emitCode3
                     }
                 ]
             },
             {
-                typeName: "Typescript",
+                typeName: "TypeScript",
                 files: [
                     {
-                        fileName: "2.tsx",
-                        code: "import kix, { Component } from \"kix\";\r\n\r\nclass ClassComponent extends Component<{ value: number }> {\r\n    render() {\r\n        return <h3>Value: {this.value}<\/h3>\r\n    }\r\n}\r\n\r\nlet variableValue = 0;\r\n\r\nsetInterval(() => {\r\n    variableValue++\r\n}, 1000);\r\n\r\nkix(document.body, <ClassComponent value={variableValue} \/>);",
+                        fileName: "class.tsx",
+                        code: `import kix, { Component } from "kix";
+
+class Clock extends Component<{ seconds: number }> {
+  render() {
+    return <h3>Seconds: {this.seconds}</h3>;
+  }
+}
+
+let seconds = 0;
+setInterval(() => seconds++, 1000);
+
+kix(document.body, <Clock seconds={seconds} />);`,
                         emitCode: emitCode3
                     }
                 ]

@@ -2,13 +2,13 @@
 
     // display: flex;
     a {
-        color: #ebebeb;
+        color: var(--bg-muted);
         // font-weight: bold;
         font-weight: 100;
         font-size: xxx-large;
 
         &:hover {
-            color: #cbcbcb
+            color: var(--text-muted)
         }
 
     }

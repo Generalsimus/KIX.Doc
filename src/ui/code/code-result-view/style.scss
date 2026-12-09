@@ -5,10 +5,10 @@
   overflow: hidden;
 
   .code-file-names {
-    border-bottom: 1px solid #ebebeb;
+    border-bottom: 1px solid var(--border);
     border-left: none;
     border-right: none;
-    background-color: #fff;
+    background-color: var(--bg);
 
     > * {
       font-size: 14px;
@@ -18,7 +18,7 @@
       padding: 10px 5px;
 
       &.active {
-        background-color: #efefef;
+        background-color: var(--bg-hover);
       }
     }
   }
@@ -43,19 +43,19 @@
 
   .result {
     font-size: 14px;
-    background-color: #fff;
-    border-left: 1px solid #ebebeb;
+    background-color: var(--bg);
+    border-left: 1px solid var(--border);
   }
 
   .tabs-list {
-    border-bottom: 1px solid #ebebeb;
+    border-bottom: 1px solid var(--border);
 
     > * {
       padding: 10px;
       cursor: pointer;
 
       &.active {
-        background-color: #f5f5f5;
+        background-color: var(--bg-soft);
       }
     }
   }

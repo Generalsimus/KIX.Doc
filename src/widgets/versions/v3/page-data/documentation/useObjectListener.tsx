@@ -1,62 +1,102 @@
 import { useObjectListener } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
-const emitCode = () => {
 
-    const Component = (props: { index: number }) => {
-        let increment = 0
-        useObjectListener(props, (object, propertyName, value) => {
-            increment++
-        });
-        return <h1>{increment}</h1>;
-    };
-
-
-    let index = 0;
-    const onClick = () => {
-        index++;
-    };
-    return <>
-        <strong onClick={onClick}>Click</strong>
-        <Component index={index} />
-    </>
-}
 const emitCode1 = () => {
+    function Form() {
+        const user = { name: "Naomi", city: "Tbilisi" };
+        let log = "Nothing changed yet";
 
-    const Component = () => {
-        const state = { index: 0 }
-        let increment = 0
-        useObjectListener(state, (object, propertyName, value) => {
-            increment++
+        useObjectListener(user, (object, propertyName, value) => {
+            log = propertyName + " changed to " + value;
         });
-        const onClick = () => {
-            state.index++;
-        };
+
         return <>
-            <strong onClick={onClick}>Click</strong>
-            <h1>{increment}</h1>
-        </>
-    };
+            <input value={user.name} onInput={(event, element) => (user.name = (element as HTMLInputElement).value)} />
+            <input value={user.city} onInput={(event, element) => (user.city = (element as HTMLInputElement).value)} />
+            <p>{log}</p>
+        </>;
+    }
 
+    return <Form />;
+};
 
-    return <Component />
-}
-// useObjectListener
+const emitCode2 = () => {
+    function Form() {
+        const user = { name: "Naomi", city: "Tbilisi" };
+        let nameChanges = 0;
+
+        useObjectListener(user, () => {
+            nameChanges++;
+        }, ["name"]);
+
+        return <>
+            <input value={user.name} onInput={(event, element) => (user.name = (element as HTMLInputElement).value)} />
+            <input value={user.city} onInput={(event, element) => (user.city = (element as HTMLInputElement).value)} />
+            <p>name changed {nameChanges} times (city is not watched)</p>
+        </>;
+    }
+
+    return <Form />;
+};
+
 export const useObjectListenerDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: ["Text_75"]
-    }, {
+        text: ["Text_75"],
+    },
+    {
         type: ObjectTypes.description,
-        text: [`Text_76`]
-    }, [], [], {
+        text: ["Text_76"],
+    },
+    {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useObjectListener } from \"kix\";\r\n\r\nconst Component = (props) => {\r\n    let increment = 0\r\n    useObjectListener(props, (object, propertyName, value) => {\r\n        increment++\r\n    });\r\n    return <h1>{increment}<\/h1>;\r\n};\r\n\r\n\r\nlet index = 0;\r\nconst onClick = () => {\r\n    index++;\r\n};\r\nvar HTML = <>\r\n    <strong onClick={onClick}>Click<\/strong>\r\n    <Component index={index} \/>\r\n<\/>\r\n\r\nkix(document.body, HTML);",
-        emitCode: emitCode,
-    }, [], [], {
-        type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useObjectListener } from \"kix\";\r\n\r\nconst Component = () => {\r\n    const state = { index: 0 }\r\n    let increment = 0\r\n    useObjectListener(state, (object, propertyName, value) => {\r\n        increment++\r\n    });\r\n    const onClick = () => {\r\n        state.index++;\r\n    };\r\n    return <>\r\n        <strong onClick={onClick}>Click<\/strong>\r\n        <h1>{increment}<\/h1>\r\n    <\/>\r\n};\r\n\r\n\r\nkix(document.body, <Component \/>);",
+        fileName: "form.jsx",
+        code: `import kix, { useObjectListener } from "kix";
+
+function Form() {
+  const user = { name: "Naomi", city: "Tbilisi" };
+  let log = "Nothing changed yet";
+
+  useObjectListener(user, (object, propertyName, value) => {
+    log = propertyName + " changed to " + value;
+  });
+
+  return <>
+    <input value={user.name} onInput={(event, element) => (user.name = element.value)} />
+    <input value={user.city} onInput={(event, element) => (user.city = element.value)} />
+    <p>{log}</p>
+  </>;
+}
+
+kix(document.body, <Form />);`,
         emitCode: emitCode1,
+    },
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_102"],
+    },
+    {
+        type: ObjectTypes.codeView,
+        fileName: "some-keys.jsx",
+        code: `import kix, { useObjectListener } from "kix";
+
+function Form() {
+  const user = { name: "Naomi", city: "Tbilisi" };
+  let nameChanges = 0;
+
+  useObjectListener(user, () => {
+    nameChanges++;
+  }, ["name"]);
+
+  return <>
+    <input value={user.name} onInput={(event, element) => (user.name = element.value)} />
+    <input value={user.city} onInput={(event, element) => (user.city = element.value)} />
+    <p>name changed {nameChanges} times (city is not watched)</p>
+  </>;
+}
+
+kix(document.body, <Form />);`,
+        emitCode: emitCode2,
     },
 ]

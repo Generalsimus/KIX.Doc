@@ -6,31 +6,31 @@
     box-shadow: 0 1px 1px 0 RGB(66 66 66 / 8%), 0 1px 3px 1px RGB(66 66 66 / 16%);
     border-radius: 2px;
     position: relative;
-    background-color: white;
+    background-color: var(--bg);
     display: table;
 
     .file-type-tabs>* {
         padding: 15px 15px;
-        background-color: #fff;
+        background-color: var(--bg);
         cursor: pointer;
         font-size: 15px;
-        color: #4c4c4c;
+        color: var(--text-muted);
 
         &:not(:first-child) {
-            border-left: 1px solid #EBEBEB;
+            border-left: 1px solid var(--border);
         }
 
         &.active {
-            color: #fff;
-            background-color: #C4C4C4;
+            color: var(--bg);
+            background-color: var(--text-muted);
         }
     }
 
     .code-file-names {
-        border: 1px solid #EBEBEB;
+        border: 1px solid var(--border);
         border-left: none;
         border-right: none;
-        background-color: #fff;
+        background-color: var(--bg);
 
         >* {
             font-size: 14px;
@@ -40,13 +40,13 @@
             padding: 10px 5px;
 
             &.active {
-                background-color: #efefef;
+                background-color: var(--bg-hover);
             }
         }
     }
 
     .tab-code {
-        background-color: #fff;
+        background-color: var(--bg);
         width: 100%;
         position: relative;
 

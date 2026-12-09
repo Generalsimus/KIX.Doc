@@ -1,4 +1,4 @@
-$searchColor: #d9d9d9;
+$searchColor: var(--bg-hover);
 .search-route-titles {
   background-color: $searchColor;
   padding: 5px 10px;
@@ -6,7 +6,7 @@ $searchColor: #d9d9d9;
   svg {
     width: 10px;
     transform: rotate(-90deg);
-    fill: rgb(83, 83, 83);
+    fill: var(--text-muted);
     margin: 0px 5px;
   }
 }

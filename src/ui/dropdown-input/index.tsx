@@ -27,10 +27,10 @@ export const DropDownSmallInput = <V extends unknown>(props: {
         {dropMenuIsActive &&
             <div class="list flex direction-column content-center">
                 {props.options.map((option) => {
-                    return <dov onClick={() => {
+                    return <div onClick={() => {
                         props.onChange(option);
                         closeDropMenu()
-                    }}>{option.label}</dov>
+                    }}>{option.label}</div>
                 })}
             </div>}
 

@@ -2,6 +2,7 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const { kix } = require("kix/webpack");
+const { DefinePlugin } = require("webpack");
 
 module.exports = function (env, argv) {
   const getOption = (name) => env?.[name] || argv?.[name];
@@ -11,6 +12,9 @@ module.exports = function (env, argv) {
   const outputDirectory = path.resolve(__dirname, getOption("outDir") || "dist");
   const indexHtmlFile = path.resolve(__dirname, "index.html");
   const devPort = parseInt(getOption("port")) || 2206;
+  // Where the site is served: "/" locally, "/KIX.Doc/" on GitHub Pages (set by the deploy workflow).
+  const base = ("/" + (process.env.BASE_PATH || "/") + "/").replace(/\/+/g, "/");
+  const site = (process.env.SITE_URL || "https://generalsimus.github.io").replace(/\/$/, "");
 
   return {
     entry: {
@@ -46,7 +50,7 @@ module.exports = function (env, argv) {
       path: outputDirectory,
       clean: true,
       asyncChunks: true,
-      publicPath: "/",
+      publicPath: base,
     },
     devServer: {
       static: publicDirectory,
@@ -59,8 +63,10 @@ module.exports = function (env, argv) {
     plugins: [
       // KIX 5: compiles .tsx / .ts (JSX + types) and turns `import Icon from "./icon.svg"` into a component.
       kix({ svg: true }),
+      new DefinePlugin({ __BASE__: JSON.stringify(base), __SITE__: JSON.stringify(site) }),
       new HtmlWebpackPlugin({
         template: indexHtmlFile,
+        templateParameters: { base, site },
       }),
       new CopyWebpackPlugin({
         patterns: [{ from: publicDirectory, to: outputDirectory }],

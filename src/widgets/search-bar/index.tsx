@@ -52,9 +52,9 @@ export const SearchBar: JSX.EL<{ searchDocs: DocPageSideBarRouts }> = (props) =>
         tabindex="0"
         class={`search-bar rltv h100 w100 flex items-center ${searchQuery.length > 2 && searchIsActive && "active"}`}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="11" cy="11" r="6" stroke="black" stroke-width="1.2" />
-            <path d="M11 8C10.606 8 10.2159 8.0776 9.85195 8.22836C9.48797 8.37913 9.15726 8.6001 8.87868 8.87868C8.6001 9.15726 8.37913 9.48797 8.22836 9.85195C8.0776 10.2159 8 10.606 8 11" stroke="black" stroke-width="1.2" stroke-linecap="round" />
-            <path d="M20 20L17 17" stroke="black" stroke-width="1.2" stroke-linecap="round" />
+            <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.2" />
+            <path d="M11 8C10.606 8 10.2159 8.0776 9.85195 8.22836C9.48797 8.37913 9.15726 8.6001 8.87868 8.87868C8.6001 9.15726 8.37913 9.48797 8.22836 9.85195C8.0776 10.2159 8 10.606 8 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M20 20L17 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
         </svg>
         <input value={searchQuery} onInput={onChangeSearch} onChange={onChangeSearch} onFocusin={searchOn} onFocusout={searchOff} class="h100 w100" type="text" placeholder="Search" />
         <div class="search-content w100">

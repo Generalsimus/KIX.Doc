@@ -6,6 +6,7 @@ import "./style.scss"
 import { docRouteSwitchTabsToJsx } from "./utils";
 import { docRouteComponentsToJsx } from "./utils";
 import "./tabs.scss"
+import { NotFound } from "../../../../not-found";
 import { currentVersionState, RoutePageComponent } from "../../..";
 import { Burger } from "../../../../../ui/burger";
 // import { scrollState } from "../../../../header";
@@ -54,7 +55,7 @@ export const DocumentationPage: RoutePageComponent = (props) => {
             {docRouteSwitchTabsToJsx(currentVersionState.pagesData.doc, props.path)}
         </div>
         <div class="menu-tab-content flex content-center w100">
-            <route-block ifEmptyComponent={<div>EMPTY</div>} >
+            <route-block ifEmptyComponent={<NotFound />} >
                 {docRouteComponentsToJsx(currentVersionState.pagesData.doc, props.path)}
             </route-block>
         </div>

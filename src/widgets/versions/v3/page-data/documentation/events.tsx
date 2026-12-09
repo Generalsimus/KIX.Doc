@@ -1,54 +1,74 @@
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
-
 const emitCode1 = () => {
-    return (
-        <div
-            onClick={(event, element) => {
-                alert(event.type + ":" + element.tagName);
-            }}
-        >
-            Click Element
+    let info = "Click the box";
+
+    return <>
+        <div onClick={(event, element) => {
+            info = event.type + " on <" + element.tagName.toLowerCase() + ">";
+        }}>
+            Click me
         </div>
-    );
+        <p>{info}</p>
+    </>;
 };
+
 const emitCode2 = () => {
-    let value = "value"
+    let value = "Type here";
+
     return <>
         <h3>{value}</h3>
         <input type="text" value={value} onInput={(event, element) => {
-            value = element.value
+            value = (element as HTMLInputElement).value;
         }} />
-    </>
-
+    </>;
 };
+
 export const eventsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
         text: ["Text_59"],
     },
-    [],
-    [],
+    [], [],
     {
         type: ObjectTypes.description,
-        text: [`Text_60`],
+        text: ["Text_60"],
     },
     {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: 'import kix from \"kix\";\r\n\r\nconst HTML = <div onClick={(event, element) => {\r\n    alert(event.type + \":\" + element.tagName);\r\n}}>\r\n    Click Element\r\n<\/div>\r\n\r\nkix(document.body, HTML);',
+        fileName: "click.jsx",
+        code: `import kix from "kix";
+
+let info = "Click the box";
+
+kix(document.body, <>
+  <div onClick={(event, element) => {
+    info = event.type + " on <" + element.tagName.toLowerCase() + ">";
+  }}>
+    Click me
+  </div>
+  <p>{info}</p>
+</>);`,
         emitCode: emitCode1,
     },
-    [],
-    [],
+    [], [],
     {
         type: ObjectTypes.description,
-        text: [`Text_61`],
+        text: ["Text_61"],
     },
     {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: 'import kix from \"kix\";\r\n\r\nlet value = \"value\"\r\n\r\nconst HTML = <>\r\n    <h3>{value}<\/h3>\r\n    <input type=\"text\" value={value} onInput={(event, element) => {\r\n        value = element.value\r\n    }} \/>\r\n<\/>\r\n\r\nkix(document.body, HTML);',
+        fileName: "input.jsx",
+        code: `import kix from "kix";
+
+let value = "Type here";
+
+kix(document.body, <>
+  <h3>{value}</h3>
+  <input type="text" value={value} onInput={(event, element) => {
+    value = element.value;
+  }} />
+</>);`,
         emitCode: emitCode2,
     },
 ];

@@ -1,5 +1,5 @@
 .banner {
-    background-color: #fff;
+    background-color: var(--bg);
     height: 450px;
     margin-bottom: 40px;
 
@@ -7,10 +7,16 @@
         margin-right: 400px;
         width: calc(500px * 1.5);
         height: calc(206px * 1.5);
+
+        path {
+            fill: var(--text);
+        }
     }
 
     .text-view {
         position: absolute;
+        padding: 0 16px;
+        text-align: center;
     }
 
     .text-title {
@@ -26,7 +32,7 @@
     .text-decryption {
         text-align: center;
         font-size: 0.8em;
-        color: #2c3e50;
+        color: var(--text-muted);
         padding: 15px 0px 35px 10px;
     }
 
@@ -35,7 +41,7 @@
 
         a {
             border: none;
-            background-color: #f40d30;
+            background-color: var(--accent);
             color: #fff;
             border-radius: 5px;
             // padding: 15px 35px;
@@ -46,9 +52,20 @@
             transition: all 0.1s ease-in-out;
 
             &:hover {
-                background-color: #d20a28;
+                background-color: var(--accent-hover);
             }
         }
     }
 
 }
+
+@media only screen and (max-width: 600px) {
+    .banner {
+        height: 360px;
+
+        .text-title {
+            font-size: 2.4em;
+        }
+    }
+}
+

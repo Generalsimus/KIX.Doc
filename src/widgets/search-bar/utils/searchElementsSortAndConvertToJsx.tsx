@@ -1,3 +1,4 @@
+import { withBase } from "../../../utils/base";
 import { stringToRoutePath } from "../../../utils/stringToRoutePath";
 import { getAllExecs } from "./getAllExecs";
 import { SearchElementType } from "./getSearchElements";
@@ -42,7 +43,7 @@ export const searchElementsSortAndConvertToJsx = (
                     }, "docs") : stringToRoutePath("docs") 
 
 
-                    return searchElementToJsx(element, titleExecs, contentExecs, routePath);
+                    return searchElementToJsx(element, titleExecs, contentExecs, withBase(routePath));
                 }
             })
         }

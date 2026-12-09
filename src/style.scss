@@ -1,3 +1,61 @@
+// Colours are theme variables. Light by default; dark when the device prefers it (unless the
+// visitor picked light with the header switch), or when the visitor picked dark.
+@mixin dark-theme {
+  color-scheme: dark;
+  --bg: #16161a;
+  --bg-soft: #1b1b20;
+  --bg-muted: #222228;
+  --bg-hover: #2c2c34;
+  --border: #2e2e36;
+  --text: #e8e8ec;
+  --text-muted: #a3a3ad;
+  --accent: #ff3350;
+  --accent-hover: #ff5c73;
+  --link: #8fb0ff;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --command-bg: #0e0e12;
+  --code-plain: #e4e4e7;
+  --code-keyword: #ff7ab8;
+  --code-function: #b794f6;
+  --code-number: #f6ad55;
+  --code-comment: #8a93a3;
+  --code-string: #9ae66e;
+  --code-line-number: #5c5c66;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f5f5f5;
+  --bg-muted: #ebebeb;
+  --bg-hover: #dcdcdc;
+  --border: #e5e5e5;
+  --text: #111111;
+  --text-muted: #555555;
+  --accent: #f40d30;
+  --accent-hover: #d20a28;
+  --link: #2f54d6;
+  --shadow: rgba(0, 0, 0, 0.25);
+  --command-bg: #3b3b46;
+  --code-plain: #2c2c2c;
+  --code-keyword: #d5408c;
+  --code-function: #805ad5;
+  --code-number: #dd6b21;
+  --code-comment: #718096;
+  --code-string: #5f8f00;
+  --code-line-number: #bfbfbf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme;
+}
+
 * {
   //   filter: invert(1) hue-rotate(180deg);
   }
@@ -7,8 +65,9 @@
   
   body {
     margin: 0;
-    background: #fff;
+    background: var(--bg);
     direction: ltr;
+    transition: background-color 0.2s ease;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -22,12 +81,17 @@
   }
   
   * {
-    color: #000000;
+    color: var(--text);
     box-sizing: border-box;
     font-family: BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
       "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   }
   
+  // Icons without their own colour follow the text colour (and so the theme).
+  svg:not([fill]) {
+    fill: currentColor;
+  }
+
   .rltv {
     position: relative;
   }
@@ -90,6 +154,19 @@
   
   .url {
     text-decoration: underline;
-    color: #0000ff96;
+    color: var(--link);
   }
   
+.not-found {
+  min-height: 50vh;
+  gap: 8px;
+
+  h1 {
+    font-size: 4em;
+    color: var(--accent);
+  }
+
+  a {
+    color: var(--link);
+  }
+}

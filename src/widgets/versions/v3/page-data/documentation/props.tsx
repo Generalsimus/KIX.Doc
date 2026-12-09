@@ -1,26 +1,42 @@
-import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx"
+import { Component } from "kix";
+import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
+const emitCode1 = () => {
+    function ShowIndex(props: { index: number }) {
+        return <h1>Index: {props.index}</h1>;
+    }
+
+    let index = 0;
+    setInterval(() => index++, 1000);
+
+    return <ShowIndex index={index} />;
+};
 
 const emitCode2 = () => {
+    class ShowIndex extends Component<{ index: number }> {
+        render() {
+            return <h1>Index: {this.index}</h1>;
+        }
+    }
 
-    let increment = 0
+    let index = 0;
+    setInterval(() => index++, 1000);
 
-    setInterval(() => {
-        increment++
-    }, 1000)
+    return <ShowIndex index={index} />;
+};
 
-    return <h1>INDEX: {increment}</h1>
-}
 export const propsDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
         text: ["Text_13"]
     }, {
         type: ObjectTypes.description,
-        text: [`Text_14`]
-    }, [], {
+        text: ["Text_14"]
+    },
+    [], [],
+    {
         type: ObjectTypes.description,
-        text: [`Text_15`]
+        text: ["Text_15"]
     }, {
         type: ObjectTypes.codeViewTabs,
         codes: [
@@ -28,50 +44,65 @@ export const propsDocs: ObjectMultiItemsTypes = [
                 typeName: "JavaScript",
                 files: [
                     {
-                        fileName: "1.jsx",
-                        code: "import kix from \"kix\"\r\n\r\nfunction ShowIndex(props) {\r\n  return <h1>INDEX: {props.index}<\/h1>\r\n}\r\n\r\nlet increment = 0\r\n\r\nsetInterval(() => {\r\n  increment++\r\n}, 1000)\r\n\r\nkix(document.body, <ShowIndex index={increment} \/>)",
-                        emitCode: emitCode2
-                    }
-                ]
-            },
-            {
-                typeName: "Typescript",
-                files: [
-                    {
-                        fileName: "2.tsx",
-                        code: "import kix from \"kix\"\r\n\r\ninterface Props {\r\n  index: number\r\n}\r\nfunction ShowIndex(props: Props) {\r\n  return <h1>INDEX: {props.index}<\/h1>\r\n}\r\n\r\nlet increment = 0\r\n\r\nsetInterval(() => {\r\n  increment++\r\n}, 1000)\r\n\r\nkix(document.body, <ShowIndex index={increment} \/>)",
-                        emitCode: emitCode2
-                    }
-                ]
-            }
-        ]
-    }, [], [], {
-        type: ObjectTypes.description,
-        text: [`Text_16`]
-    }, {
-        type: ObjectTypes.codeViewTabs,
-        codes: [
-            {
-                typeName: "JavaScript",
-                files: [
-                    {
-                        fileName: '1.tsx',
-                        code: "import kix from \"kix\"\r\n\r\nclass ShowIndex {\r\n  render() {\r\n    return <h1>INDEX: {this.index}<\/h1>\r\n  }\r\n}\r\n\r\nlet increment = 0\r\n\r\nsetInterval(() => {\r\n  increment++\r\n}, 1000)\r\n\r\nkix(document.body, <ShowIndex index={increment} \/>)",
-                        emitCode: emitCode2
+                        fileName: "props.jsx",
+                        code: `import kix from "kix";
 
+function ShowIndex(props) {
+  return <h1>Index: {props.index}</h1>;
+}
+
+let index = 0;
+setInterval(() => index++, 1000);
+
+kix(document.body, <ShowIndex index={index} />);`,
+                        emitCode: emitCode1
                     }
                 ]
             },
             {
-                typeName: "Typescript",
+                typeName: "TypeScript",
                 files: [
                     {
-                        fileName: '2.tsx',
-                        code: "import kix, { Component } from \"kix\"\r\n\r\nclass ShowIndex extends Component<{ index: number }>{\r\n  render() {\r\n    return <h1>INDEX: {this.index}<\/h1>\r\n  }\r\n}\r\n\r\nlet increment = 0\r\n\r\nsetInterval(() => {\r\n  increment++\r\n}, 1000)\r\n\r\nkix(document.body, <ShowIndex index={increment} \/>)",
-                        emitCode: emitCode2
+                        fileName: "props.tsx",
+                        code: `import kix from "kix";
+
+interface Props {
+  index: number;
+}
+
+function ShowIndex(props: Props) {
+  return <h1>Index: {props.index}</h1>;
+}
+
+let index = 0;
+setInterval(() => index++, 1000);
+
+kix(document.body, <ShowIndex index={index} />);`,
+                        emitCode: emitCode1
                     }
                 ]
             }
         ]
     },
-] 
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_16"]
+    }, {
+        type: ObjectTypes.codeView,
+        fileName: "class-props.tsx",
+        code: `import kix, { Component } from "kix";
+
+class ShowIndex extends Component<{ index: number }> {
+  render() {
+    return <h1>Index: {this.index}</h1>;
+  }
+}
+
+let index = 0;
+setInterval(() => index++, 1000);
+
+kix(document.body, <ShowIndex index={index} />);`,
+        emitCode: emitCode2
+    },
+]

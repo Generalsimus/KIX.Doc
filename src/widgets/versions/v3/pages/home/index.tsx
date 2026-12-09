@@ -1,3 +1,4 @@
+import { withBase } from "../../../../../utils/base";
 
 
 import { RoutePageComponent } from "../../..";
@@ -33,7 +34,7 @@ export const HomePage: RoutePageComponent = () => {
                         ]
                     },
                     {
-                        typeName: "Typescript",
+                        typeName: "TypeScript",
                         files: [
                             {
                                 fileName: "function.tsx",
@@ -58,14 +59,17 @@ export const HomePage: RoutePageComponent = () => {
             </div>
             {/* <iframe frameborder="0" width="100%" height="500px" src="https://replit.com/@TotoTotoroto/KIX?v=1&embed=true&theme=replitLight"></iframe> */}
             <div class="install-instruction flex">
-                <p class="read-simple-text">{languageState.Text_2}</p>
+                <div class="install-text">
+                    <h1 class="home-page-title">{languageState.Text_105}</h1>
+                    <p class="read-simple-text">{languageState.Text_2}</p>
+                </div>
                 <div class="run-commands-list flex direction-column items-start">
                     <CommandView command="npm i -g kix" />
                     <CommandView command="kix new app-name" />
                     <CommandView command="cd app-name" />
                     <CommandView command="kix start" />
-                    <route-link href="/docs/" class="learn-button flex items-center">
-                        LEARN KIX
+                    <route-link href={withBase("/docs/")} class="learn-button flex items-center">
+                        {languageState.Text_106}
                         <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M2 8H14" stroke="white" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
                             <path d="M10.6667 4.66669L14.0001 8.00002L10.6667 11.3334" stroke="white" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />

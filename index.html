@@ -3,21 +3,49 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:title" content="KIX – A JavaScript library for building user interfaces" />
+  <!-- Defaults for the home page; src/seo.ts sets them for every page. -->
+  <title>KIX – Simple and fast JavaScript UI library</title>
+  <meta name="description" content="KIX is a small JavaScript library for building user interfaces with JSX. It renders JSX straight to real DOM nodes and updates only what changed: no virtual DOM, no re-renders.">
+  <link rel="canonical" href="<%= site %><%= base %>" />
+  <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://kixjs.ml" />
-  <meta property="og:image" content="https://kixjs.ml/logo-og.png" />
-  <meta property="og:description" content="A JavaScript library for building user interfaces" />
-  <meta name="description" content="A JavaScript library for building user interfaces">
-  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:site_name" content="KIX" />
+  <meta property="og:title" content="KIX – Simple and fast JavaScript UI library" />
+  <meta property="og:description" content="A small JavaScript library for building user interfaces with JSX: no virtual DOM, no re-renders." />
+  <meta property="og:url" content="<%= site %><%= base %>" />
+  <meta property="og:image" content="<%= site %><%= base %>logo-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KIX – Simple and fast JavaScript UI library" />
+  <meta name="twitter:description" content="A small JavaScript library for building user interfaces with JSX: no virtual DOM, no re-renders." />
+  <meta name="twitter:image" content="<%= site %><%= base %>logo-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-
-  <title>KIX – A JavaScript library for building user interfaces</title>
-  <link rel="manifest" href="/manifest.webmanifest" />
-
+  <link rel="manifest" href="<%= base %>manifest.webmanifest" />
+  <link rel="icon" href="<%= base %>favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="<%= base %>icon-192x192.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "KIX",
+      "description": "A small JavaScript library for building user interfaces with JSX: no virtual DOM, no re-renders.",
+      "url": "<%= site %><%= base %>",
+      "codeRepository": "https://github.com/Generalsimus/KIX",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  </script>
+  <script>
+    // Apply a stored theme before the first paint (no white flash in dark mode). See src/theme.ts.
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YP0KCLRQQ1"></script>

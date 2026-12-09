@@ -12,6 +12,9 @@ import { routeToolsDocs } from "./routeTools"
 import { routingDocs } from "./routing"
 import { useListenerDocs } from "./useListener"
 import { eventsDocs } from "./events"
+import { goodToKnowDocs } from "./good-to-know"
+import { listsDocs } from "./lists"
+import { attributesDocs } from "./attributes"
 import { useObjectListenerDocs } from "./useObjectListener"
 
 
@@ -32,7 +35,9 @@ export const docPageData: DocPageSideBarRouts = {
         },
         "Introduction": {
             component: introductionDocs
-
+        },
+        "Good to Know": {
+            component: goodToKnowDocs
         }
     },
     "Structure": {
@@ -44,6 +49,12 @@ export const docPageData: DocPageSideBarRouts = {
         },
         "Events": {
             component: eventsDocs,
+        },
+        "Lists": {
+            component: listsDocs,
+        },
+        "Attributes": {
+            component: attributesDocs,
         }
     },
     "Routing and Navigation": {

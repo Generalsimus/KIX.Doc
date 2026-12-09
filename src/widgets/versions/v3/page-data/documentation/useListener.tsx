@@ -1,125 +1,164 @@
 import { useListener } from "kix";
 import { ObjectMultiItemsTypes, ObjectTypes } from "../../../../objects-to-jsx";
 
-
-
 const emitCode1 = () => {
-    function Component() {
-        let state = { increment: 0 }
+    function Clicks() {
+        const state = { clicks: 0 };
+        let log = "No clicks yet";
 
-        useListener(state, "increment", (value, propertyName, object) => {
-            alert("Click: " + value)
+        useListener(state, "clicks", (value, propertyName, object) => {
+            log = propertyName + " changed to " + value;
         });
 
         return <>
-            <button onClick={() => {
-                state.increment++
-            }}>Click</button>
-            <h2> Click Counter: {state.increment}</h2>
-        </>
+            <button onClick={() => state.clicks++}>Click</button>
+            <h2>Clicks: {state.clicks}</h2>
+            <p>{log}</p>
+        </>;
     }
 
-    return <Component />
-}
+    return <Clicks />;
+};
+
 const emitCode2 = () => {
-    function Component() {
-        let state = { increment: 0 }
-        setInterval(() => {
-            state.increment++
-        }, 1000)
+    function Ticks() {
+        const state = { ticks: 0 };
+        setInterval(() => state.ticks++, 500);
 
-
-        let localIncrement = 0;
-        useListener(state, "increment", () => {
-            localIncrement++
+        let even = 0;
+        useListener(state, "ticks", (value) => {
+            if (value % 2 === 0) even++;
         });
+
         return <>
-            <h2> Counter: {localIncrement}</h2>
-        </>
+            <h2>Ticks: {state.ticks}</h2>
+            <h2>Even ticks: {even}</h2>
+        </>;
     }
-    return <Component />
-}
+
+    return <Ticks />;
+};
+
 const emitCode3 = () => {
+    let last: unknown = "";
 
-    function Component() {
-        let state = { increment: 0 }
-        setInterval(() => {
-            state.increment++
-        }, 100)
+    function Ticks() {
+        const state = { ticks: 0 };
+        setInterval(() => state.ticks++, 500);
 
-
-        let localIncrement = 0
-        const listener = useListener(state, "increment", () => {
-            localIncrement++
-        });
-        return <>
-            <button onClick={() => {
-                listener.open();
-            }}>open</button>
-
-            <button onClick={() => {
-                listener.close();
-            }}>close</button>
-
-            <h2>state: {state.increment}</h2>
-            <h2>local: {localIncrement}</h2>
-        </>
-    }
-
-    return <Component />
-}
-const emitCode4 = () => {
-
-    function ShowIndex(props: { index: number }) {
-        let localValue = 0
-        const listener = useListener(props, "index", (value, propertyName, object) => {
-
-            localValue = value
+        let heard = 0;
+        const listener = useListener(state, "ticks", () => {
+            heard++;
         });
 
         return <>
-            <button onClick={() => {
-                listener.open();
-            }}>open</button>
-            <button onClick={() => {
-                listener.close();
-            }}>close</button>
-
-            <h2> Index: {props.index}</h2>
-            <h2>local Index: {localValue}</h2>
-        </>
+            <button onClick={() => listener.close()}>Pause</button>
+            <button onClick={() => listener.open()}>Resume</button>
+            <h2>Ticks: {state.ticks}</h2>
+            <h2>Heard by the listener: {heard}</h2>
+            <button onClick={() => (last = listener.getValue())}>getValue()</button> {last}
+        </>;
     }
 
+    return <Ticks />;
+};
 
-    let increment = 0
-    setInterval(() => {
-        increment++
-    }, 100)
-    return <ShowIndex index={increment} />
-}
 export const useListenerDocs: ObjectMultiItemsTypes = [
     {
         type: ObjectTypes.title,
-        text: ["Text_38"]
-    }, [], [], {
+        text: ["Text_38"],
+    },
+    {
+        type: ObjectTypes.description,
+        text: ["Text_98"],
+    },
+    {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useListener } from \"kix\";\r\n\r\nfunction ShowIndex(props) {\r\n    const listener = useListener(props, \"index\", (value, propertyName, object) => {\r\n        localValue = value\r\n    });\r\n    let localValue = listener.getValue()\r\n\r\n\r\n    return <>\r\n        <button onClick={() => {\r\n            listener.open();\r\n        }}>open<\/button>\r\n        <button onClick={() => {\r\n            listener.close();\r\n        }}>close<\/button>\r\n\r\n        <h2> Index: {props.index}<\/h2>\r\n        <h2>local Index: {localValue}<\/h2>\r\n    <\/>\r\n}\r\n\r\n\r\nlet increment = 0\r\nsetInterval(() => {\r\n    increment++\r\n}, 100)\r\nkix(document.body, <ShowIndex index={increment} \/>);",
-        emitCode: emitCode4,
-    }, [], [], {
-        type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useListener } from \"kix\"\r\n\r\n\r\nfunction Component() {\r\n  let state = { increment: 0 }\r\n\r\n  useListener(state, \"increment\", (value, propertyName, object) => {\r\n    alert(\"Click: \" + value)\r\n  });\r\n\r\n  return <>\r\n    <button onClick={() => {\r\n      state.increment++\r\n    }}>Click<\/button>\r\n    <h2> Click Counter: {state.increment}<\/h2>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Component \/>)",
+        fileName: "clicks.jsx",
+        code: `import kix, { useListener } from "kix";
+
+function Clicks() {
+  const state = { clicks: 0 };
+  let log = "No clicks yet";
+
+  useListener(state, "clicks", (value, propertyName, object) => {
+    log = propertyName + " changed to " + value;
+  });
+
+  return <>
+    <button onClick={() => state.clicks++}>Click</button>
+    <h2>Clicks: {state.clicks}</h2>
+    <p>{log}</p>
+  </>;
+}
+
+kix(document.body, <Clicks />);`,
         emitCode: emitCode1,
-    }, [], [], {
+    },
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_99"],
+    },
+    {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useListener } from \"kix\"\r\n\r\n\r\nfunction Component() {\r\n  let state = { increment: 0 }\r\n  setInterval(() => {\r\n    state.increment++\r\n  }, 1000)\r\n\r\n\r\n  let localIncrement = 0;\r\n  useListener(state, \"increment\", (value, propertyName, object) => {\r\n    localIncrement++\r\n  });\r\n  return <>\r\n    <h2> Counter: {localIncrement}<\/h2>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Component \/>)",
+        fileName: "even.jsx",
+        code: `import kix, { useListener } from "kix";
+
+function Ticks() {
+  const state = { ticks: 0 };
+  setInterval(() => state.ticks++, 500);
+
+  let even = 0;
+  useListener(state, "ticks", (value) => {
+    if (value % 2 === 0) even++;
+  });
+
+  return <>
+    <h2>Ticks: {state.ticks}</h2>
+    <h2>Even ticks: {even}</h2>
+  </>;
+}
+
+kix(document.body, <Ticks />);`,
         emitCode: emitCode2,
-    }, [], [], {
+    },
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_100"],
+    },
+    {
         type: ObjectTypes.codeView,
-        fileName: "1.tsx",
-        code: "import kix, { useListener } from \"kix\"\r\n\r\n\r\nfunction Component() {\r\n  let state = { increment: 0 }\r\n  setInterval(() => {\r\n    state.increment++\r\n  }, 100)\r\n\r\n\r\n  let localIncrement = 0\r\n  const listener = useListener(state, \"increment\", (value, propertyName, object) => {\r\n    localIncrement++\r\n  });\r\n  return <>\r\n    <button onClick={() => {\r\n      listener.open();\r\n    }}>open<\/button>\r\n\r\n    <button onClick={() => {\r\n      listener.close();\r\n    }}>close<\/button>\r\n\r\n    <h2>state: {state.increment}<\/h2>\r\n    <h2>local: {localIncrement}<\/h2>\r\n  <\/>\r\n}\r\n\r\nkix(document.body, <Component \/>);",
+        fileName: "pause.jsx",
+        code: `import kix, { useListener } from "kix";
+
+let last = "";
+
+function Ticks() {
+  const state = { ticks: 0 };
+  setInterval(() => state.ticks++, 500);
+
+  let heard = 0;
+  const listener = useListener(state, "ticks", () => {
+    heard++;
+  });
+
+  return <>
+    <button onClick={() => listener.close()}>Pause</button>
+    <button onClick={() => listener.open()}>Resume</button>
+    <h2>Ticks: {state.ticks}</h2>
+    <h2>Heard by the listener: {heard}</h2>
+    <button onClick={() => (last = listener.getValue())}>getValue()</button> {last}
+  </>;
+}
+
+kix(document.body, <Ticks />);`,
         emitCode: emitCode3,
+    },
+    [], [],
+    {
+        type: ObjectTypes.description,
+        text: ["Text_101"],
     },
 ]

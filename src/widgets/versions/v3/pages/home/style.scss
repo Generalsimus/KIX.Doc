@@ -9,11 +9,17 @@ $container-padding:70px;
 .code-revision {
     gap: 80px;
     margin-bottom: 150px;
-    background-color: #ebebeb;
+    background-color: var(--bg-muted);
     padding: $container-padding;
     box-sizing: border-box;
-    border-radius: 10px;
-    border-radius: 5px;
+    border-radius: 8px;
+    max-width: 100%;
+
+    // Flex children may shrink below their content: the code box scrolls instead of widening the page.
+    > * {
+        min-width: 0;
+        max-width: 100%;
+    }
 }
 
 .read-simple-text {
@@ -25,11 +31,13 @@ $container-padding:70px;
     $run-code-width: 400px;
     $flex-gap: 125px;
     gap: $flex-gap;
-    background-color: rgba(196, 196, 196, 0.44);
+    align-items: flex-start;
+    border-radius: 8px;
+    background-color: var(--bg-muted);
     padding: $container-padding;
     margin-bottom: 150px;
 
-    .read-simple-text {
+    .install-text {
         width: calc(100% - #{$flex-gap} - #{$run-code-width});
     }
 
@@ -41,10 +49,16 @@ $container-padding:70px;
     }
 
     .learn-button {
-        background-color: rgba(244, 13, 48, 1);
+        background-color: var(--accent);
         color: #fff;
-        padding: 10px 12px;
+        padding: 10px 16px;
         border-radius: 5px;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: var(--accent-hover);
+        }
 
         svg {
             margin-left: 10px;
@@ -68,7 +82,7 @@ $container-padding:70px;
         $flex-gap: 80px;
         gap: $flex-gap;
 
-        .read-simple-text {
+        .install-text {
             width: calc(100% - #{$flex-gap} - #{$run-code-width});
         }
 
@@ -119,7 +133,7 @@ $container-padding:70px;
         flex-direction: column;
         gap: 20px;
 
-        .read-simple-text {
+        .install-text {
             width: 100%;
         }
 
@@ -138,7 +152,7 @@ $container-padding:70px;
                 flex-direction: row-reverse;
 
                 &>:last-child {
-                    border-right: 1px solid #ebebeb;
+                    border-right: 1px solid var(--border);
                     min-width: 70%;
                 }
 
@@ -164,7 +178,7 @@ $container-padding:70px;
 
             &>:first-child {
 
-                border-top: 1px solid #ebebeb;
+                border-top: 1px solid var(--border);
                 min-height: 100px;
                 justify-content: flex-start;
             }
@@ -183,39 +197,28 @@ $container-padding:70px;
     }
 }
 
+@media only screen and (max-width: 600px) {
+    .home-page {
+        padding: 0 16px !important;
+    }
+
+    .install-instruction,
+    .code-revision {
+        padding: 20px 16px !important;
+        margin-bottom: 60px;
+    }
+
+    // A table would grow with its code: a flex box keeps the screen width and lets the code scroll.
+    .code-revision .code-review {
+        display: flex;
+        align-self: stretch;
+        width: 100%;
+    }
+}
+
+// Small screens: code stays readable (12.5px) and its box scrolls sideways instead of shrinking it.
 @media only screen and (max-width: 650px) {
-  
     .code-highlighter * {
-        font-size: 12px !important;
-    }
-}
-@media only screen and (max-width: 500px) {
-  
-    .code-highlighter * {
-        font-size: 10px !important;
-    }
-}
-@media only screen and (max-width:  425px) {
-  
-    .code-highlighter * {
-        font-size: 9px !important;
-    }
-}
-@media only screen and (max-width:  390px) {
-  
-    .code-highlighter * {
-        font-size: 8px !important;
-    }
-}
-@media only screen and (max-width:  350px) {
-  
-    .code-highlighter * {
-        font-size: 7px !important;
-    }
-}
-@media only screen and (max-width:  310px) {
-  
-    .code-highlighter * {
-        font-size: 6px !important;
+        font-size: 12.5px !important;
     }
 }
