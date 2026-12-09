@@ -1,8 +1,7 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const { getTransformers } = require("kix/transformers");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const { ts } = require("webpack-ts-load")
+const { kix } = require("kix/webpack");
 
 module.exports = function (env, argv) {
   const getOption = (name) => env?.[name] || argv?.[name];
@@ -19,39 +18,6 @@ module.exports = function (env, argv) {
     },
     module: {
       rules: [
-        {
-          test: /.(((t|j)sx?)|json|svg)$/i,
-          exclude: path.resolve(__dirname, "node_modules"),
-          use: [
-            {
-              loader: "webpack-ts-load",
-              options: {
-                compilerOptions: {
-                  sourceMap: isEnvDevelopment
-                },
-                extensionsSupport: {
-                  ".svg": {
-                    extension: ts.Extension.Js,
-                    scriptKind: ts.ScriptKind.JS
-                  }
-                },
-                transformers: getTransformers(),
-              },
-            }
-          ],
-        },
-        {
-          test: /.svg$/,
-          use: [
-            {
-              loader: '@svgr/webpack',
-              options: {
-                jsxRuntime: "automatic",
-                babel: false,
-              }
-            }
-          ],
-        },
         {
           test: /.(s?c|sa)ss$/i,
           use: [
@@ -91,6 +57,8 @@ module.exports = function (env, argv) {
     },
     devtool: isEnvDevelopment ? "source-map" : undefined,
     plugins: [
+      // KIX 5: compiles .tsx / .ts (JSX + types) and turns `import Icon from "./icon.svg"` into a component.
+      kix({ svg: true }),
       new HtmlWebpackPlugin({
         template: indexHtmlFile,
       }),

@@ -8,18 +8,20 @@ const languageOptions = {
     // "GE": {}
 }
 
+/** The one language object (kept so a language switch updates the same object). */
+let current: languageStateType | undefined;
+
 const getAndUpdateLang = (): languageStateType => {
     let localStorageValue = (localStorage.getItem("lang") || "EN") as languageStateType["currentLanguage"];
     if (!(localStorageValue in languageOptions)) {
         localStorageValue = "EN";
     }
-    const currentLanguageState = languageState || {}
+    const currentLanguageState: Record<string, unknown> = current || {}
     for (const key in currentLanguageState) {
-        languageState[key] = undefined
+        currentLanguageState[key] = undefined
     }
 
-    // return {...currentLanguageState,...languageOptions[localStorageValue]}
-    return Object.assign(currentLanguageState, {
+    return current = Object.assign(currentLanguageState, {
         currentLanguage: localStorageValue,
         ...languageOptions[localStorageValue]
     });
